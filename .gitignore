@@ -1,0 +1,8 @@
+# downloaded source data (re-download: see README) and intermediate files
+data/raw/
+data/work/
+*.blend1
+__pycache__/
+
+# Vercel CLI link folder
+.vercel/

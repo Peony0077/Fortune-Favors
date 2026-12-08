@@ -1,0 +1,172 @@
+{
+ "model": "skull",
+ "title": "Skull (individual bones)",
+ "split_sides": false,
+ "neck_cut_z": null,
+ "voxel_size": 0.0005,
+ "low_poly_tris": 90000,
+ "map_size": 2048,
+ "background": "#000000",
+ "structures": [
+  {
+   "id": "frontal_bone",
+   "name": "Frontal bone",
+   "group": "bone",
+   "sources": [
+    "Frontal bone"
+   ],
+   "colour": "#00f000"
+  },
+  {
+   "id": "parietal_bone",
+   "name": "Parietal bone",
+   "group": "bone",
+   "sources": [
+    "Parietal bone.{lr}"
+   ],
+   "colour": "#0000f0"
+  },
+  {
+   "id": "occipital_bone",
+   "name": "Occipital bone",
+   "group": "bone",
+   "sources": [
+    "Occipital bone"
+   ],
+   "colour": "#f00000"
+  },
+  {
+   "id": "temporal_bone",
+   "name": "Temporal bone",
+   "group": "bone",
+   "sources": [
+    "Temporal bone.{lr}"
+   ],
+   "colour": "#00f0f0"
+  },
+  {
+   "id": "sphenoid_bone",
+   "name": "Sphenoid bone",
+   "group": "bone",
+   "sources": [
+    "Sphenoid bone"
+   ],
+   "colour": "#f0a0f0"
+  },
+  {
+   "id": "ethmoid_bone",
+   "name": "Ethmoid bone",
+   "group": "bone",
+   "sources": [
+    "Ethmoid bone"
+   ],
+   "colour": "#f0c828"
+  },
+  {
+   "id": "lacrimal_bone",
+   "name": "Lacrimal bone",
+   "group": "bone",
+   "sources": [
+    "Lacrimal bone.{lr}"
+   ],
+   "colour": "#287828"
+  },
+  {
+   "id": "nasal_bone",
+   "name": "Nasal bone",
+   "group": "bone",
+   "sources": [
+    "Nasal bone.{lr}"
+   ],
+   "colour": "#500078"
+  },
+  {
+   "id": "maxilla",
+   "name": "Maxilla",
+   "group": "bone",
+   "sources": [
+    "Maxilla.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#f00078"
+  },
+  {
+   "id": "palatine_bone",
+   "name": "Palatine bone",
+   "group": "bone",
+   "sources": [
+    "Palatine bone.{lr}"
+   ],
+   "colour": "#f028f0"
+  },
+  {
+   "id": "zygomatic_bone",
+   "name": "Zygomatic bone",
+   "group": "bone",
+   "sources": [
+    "Zygomatic bone.{lr}"
+   ],
+   "colour": "#c87850"
+  },
+  {
+   "id": "vomer",
+   "name": "Vomer",
+   "group": "bone",
+   "sources": [
+    "Vomer"
+   ],
+   "colour": "#2878a0"
+  },
+  {
+   "id": "inferior_concha",
+   "name": "Inferior nasal concha",
+   "group": "bone",
+   "sources": [
+    "Inferior nasal concha bone.{lr}"
+   ],
+   "colour": "#0078f0"
+  },
+  {
+   "id": "mandible",
+   "name": "Mandible",
+   "group": "bone",
+   "sources": [
+    "Mandible"
+   ],
+   "region": "mouth_chin",
+   "colour": "#c8f0a0"
+  },
+  {
+   "id": "upper_teeth",
+   "name": "Upper teeth",
+   "group": "tooth",
+   "sources": [
+    "Upper medial incisor.{lr}",
+    "Upper lateral incisor.{lr}",
+    "Upper canine.{lr}",
+    "Upper first premolar.{lr}",
+    "Upper second premolar.{lr}",
+    "Upper first molar tooth.{lr}",
+    "Upper second molar tooth.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#780028"
+  },
+  {
+   "id": "lower_teeth",
+   "name": "Lower teeth",
+   "group": "tooth",
+   "sources": [
+    "Lower medial incisor.{lr}",
+    "Lower lateral incisor.{lr}",
+    "Lower canine.{lr}",
+    "Lower first premolar.{lr}",
+    "Lower second premolar.{lr}",
+    "Lower first molar tooth.{lr}",
+    "Lower second molar tooth.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#00f0a0"
+  }
+ ]
+}

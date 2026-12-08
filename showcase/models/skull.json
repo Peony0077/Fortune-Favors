@@ -1,0 +1,143 @@
+{
+ "model": "skull",
+ "title": "Skull (individual bones)",
+ "verts": 72290,
+ "tris": 128200,
+ "map_size": 2048,
+ "bytes": 3851680,
+ "key": [
+  {
+   "id": "frontal_bone",
+   "name": "Frontal bone",
+   "group": "bone",
+   "hex": "#00f000",
+   "trial": false
+  },
+  {
+   "id": "parietal_bone",
+   "name": "Parietal bone",
+   "group": "bone",
+   "hex": "#0000f0",
+   "trial": false
+  },
+  {
+   "id": "occipital_bone",
+   "name": "Occipital bone",
+   "group": "bone",
+   "hex": "#f00000",
+   "trial": false
+  },
+  {
+   "id": "temporal_bone",
+   "name": "Temporal bone",
+   "group": "bone",
+   "hex": "#00f0f0",
+   "trial": false
+  },
+  {
+   "id": "sphenoid_bone",
+   "name": "Sphenoid bone",
+   "group": "bone",
+   "hex": "#f0a0f0",
+   "trial": false
+  },
+  {
+   "id": "ethmoid_bone",
+   "name": "Ethmoid bone",
+   "group": "bone",
+   "hex": "#f0c828",
+   "trial": false
+  },
+  {
+   "id": "lacrimal_bone",
+   "name": "Lacrimal bone",
+   "group": "bone",
+   "hex": "#287828",
+   "trial": false
+  },
+  {
+   "id": "nasal_bone",
+   "name": "Nasal bone",
+   "group": "bone",
+   "hex": "#500078",
+   "trial": false
+  },
+  {
+   "id": "maxilla",
+   "name": "Maxilla",
+   "group": "bone",
+   "hex": "#f00078",
+   "trial": true
+  },
+  {
+   "id": "palatine_bone",
+   "name": "Palatine bone",
+   "group": "bone",
+   "hex": "#f028f0",
+   "trial": false
+  },
+  {
+   "id": "zygomatic_bone",
+   "name": "Zygomatic bone",
+   "group": "bone",
+   "hex": "#c87850",
+   "trial": false
+  },
+  {
+   "id": "vomer",
+   "name": "Vomer",
+   "group": "bone",
+   "hex": "#2878a0",
+   "trial": false
+  },
+  {
+   "id": "inferior_concha",
+   "name": "Inferior nasal concha",
+   "group": "bone",
+   "hex": "#0078f0",
+   "trial": false
+  },
+  {
+   "id": "mandible",
+   "name": "Mandible",
+   "group": "bone",
+   "hex": "#c8f0a0",
+   "trial": true
+  },
+  {
+   "id": "upper_teeth",
+   "name": "Upper teeth",
+   "group": "tooth",
+   "hex": "#780028",
+   "trial": true
+  },
+  {
+   "id": "lower_teeth",
+   "name": "Lower teeth",
+   "group": "tooth",
+   "hex": "#00f0a0",
+   "trial": true
+  }
+ ],
+ "qa": {
+  "reference": {
+   "off_key_pct": 0.0,
+   "unpainted": 0,
+   "padded_pct": 100.0,
+   "speckles": 25,
+   "seam_error_pct": null,
+   "symmetry_pct": 99.98653573963368
+  },
+  "rough": {
+   "off_key_pct": 3.7318446495582798,
+   "unpainted": 285,
+   "padded_pct": 82.99162954777509,
+   "speckles": 0,
+   "seam_error_pct": 1.1599335115993352,
+   "symmetry_pct": 99.51407666825523,
+   "match_pct": 95.61808583853788,
+   "match_region_pct": 92.8428456562171
+  }
+ },
+ "painted": false
+}

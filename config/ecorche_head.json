@@ -1,0 +1,612 @@
+{
+ "model": "ecorche_head",
+ "title": "Écorché head (muscles + exposed bone)",
+ "split_sides": false,
+ "neck_cut_z": 1.43,
+ "voxel_size": 0.0007,
+ "low_poly_tris": 90000,
+ "map_size": 2048,
+ "background": "#000000",
+ "structures": [
+  {
+   "id": "frontalis",
+   "name": "Frontalis",
+   "group": "muscle",
+   "sources": [
+    "Frontalis muscle.{lr}"
+   ],
+   "colour": "#0000f0"
+  },
+  {
+   "id": "occipitalis",
+   "name": "Occipitalis",
+   "group": "muscle",
+   "sources": [
+    "Occipitalis muscle.{lr}"
+   ],
+   "colour": "#00f000"
+  },
+  {
+   "id": "galea",
+   "name": "Epicranial aponeurosis (galea)",
+   "group": "aponeurosis",
+   "sources": [
+    "Epicranial aponeurosis.{lr}"
+   ],
+   "colour": "#f00000"
+  },
+  {
+   "id": "procerus",
+   "name": "Procerus",
+   "group": "muscle",
+   "sources": [
+    "Procerus muscle.{lr}"
+   ],
+   "colour": "#f000a0"
+  },
+  {
+   "id": "corrugator",
+   "name": "Corrugator supercilii",
+   "group": "muscle",
+   "sources": [
+    "Corrugator supercilii.{lr}"
+   ],
+   "colour": "#f0c828"
+  },
+  {
+   "id": "orb_oculi_orbital",
+   "name": "Orbicularis oculi – orbital part",
+   "group": "muscle",
+   "sources": [
+    "Orbital part of orbicularis oculi.{lr}"
+   ],
+   "colour": "#0078f0"
+  },
+  {
+   "id": "orb_oculi_palpebral",
+   "name": "Orbicularis oculi – palpebral part",
+   "group": "muscle",
+   "sources": [
+    "Palpebral part of orbicularis oculi.{lr}"
+   ],
+   "colour": "#00f0c8"
+  },
+  {
+   "id": "nasalis",
+   "name": "Nasalis",
+   "group": "muscle",
+   "sources": [
+    "Nasalis muscle.{lr}"
+   ],
+   "colour": "#287800"
+  },
+  {
+   "id": "depressor_septi",
+   "name": "Depressor septi nasi",
+   "group": "muscle",
+   "sources": [
+    "Depressor septi nasi.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#780028"
+  },
+  {
+   "id": "llsan",
+   "name": "Levator labii superioris alaeque nasi",
+   "group": "muscle",
+   "sources": [
+    "Levator nasolabialis.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#785000"
+  },
+  {
+   "id": "lls",
+   "name": "Levator labii superioris",
+   "group": "muscle",
+   "sources": [
+    "Levator labii superioris.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#500078"
+  },
+  {
+   "id": "zyg_minor",
+   "name": "Zygomaticus minor",
+   "group": "muscle",
+   "sources": [
+    "Zygomaticus minor muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#f0a0f0"
+  },
+  {
+   "id": "zyg_major",
+   "name": "Zygomaticus major",
+   "group": "muscle",
+   "sources": [
+    "Zygomaticus major muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#00c8f0"
+  },
+  {
+   "id": "lao",
+   "name": "Levator anguli oris",
+   "group": "muscle",
+   "sources": [
+    "Levator anguli oris.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#a0f078"
+  },
+  {
+   "id": "risorius",
+   "name": "Risorius",
+   "group": "muscle",
+   "sources": [
+    "Risorius muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#c828f0"
+  },
+  {
+   "id": "buccinator",
+   "name": "Buccinator",
+   "group": "muscle",
+   "sources": [
+    "Bucinator.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#f07850"
+  },
+  {
+   "id": "orb_oris",
+   "name": "Orbicularis oris",
+   "group": "muscle",
+   "sources": [
+    "Orbicularis oris muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#f0c8a0"
+  },
+  {
+   "id": "dao",
+   "name": "Depressor anguli oris",
+   "group": "muscle",
+   "sources": [
+    "Depressor anguli oris.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#c8f000"
+  },
+  {
+   "id": "dli",
+   "name": "Depressor labii inferioris",
+   "group": "muscle",
+   "sources": [
+    "Depressor labii inferioris.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#f00050"
+  },
+  {
+   "id": "mentalis",
+   "name": "Mentalis",
+   "group": "muscle",
+   "sources": [
+    "Mentalis muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#005078"
+  },
+  {
+   "id": "masseter",
+   "name": "Masseter",
+   "group": "muscle",
+   "sources": [
+    "Superficial part of masseter.{lr}",
+    "Deep part of masseter.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#287850"
+  },
+  {
+   "id": "temporalis",
+   "name": "Temporalis",
+   "group": "muscle",
+   "sources": [
+    "Temporalis muscle.{lr}"
+   ],
+   "colour": "#5050f0"
+  },
+  {
+   "id": "scm",
+   "name": "Sternocleidomastoid",
+   "group": "muscle",
+   "sources": [
+    "Sternocleidomastoid muscle.{lr}"
+   ],
+   "colour": "#c87878"
+  },
+  {
+   "id": "trapezius",
+   "name": "Trapezius",
+   "group": "muscle",
+   "sources": [
+    "Ascending part of trapezius muscle.{lr}"
+   ],
+   "colour": "#a02878",
+   "note": "Z-Anatomy labels the cervical fibres 'ascending part'; only these reach above the bust cut."
+  },
+  {
+   "id": "splenius_capitis",
+   "name": "Splenius capitis",
+   "group": "muscle",
+   "sources": [
+    "Splenius capitis muscle.{lr}"
+   ],
+   "colour": "#a0a050"
+  },
+  {
+   "id": "levator_scapulae",
+   "name": "Levator scapulae",
+   "group": "muscle",
+   "sources": [
+    "Levator scapulae.{lr}"
+   ],
+   "colour": "#a00000"
+  },
+  {
+   "id": "scalenus_anterior",
+   "name": "Scalenus anterior",
+   "group": "muscle",
+   "sources": [
+    "Scalenus anterior muscle.{lr}"
+   ],
+   "colour": "#28a0f0"
+  },
+  {
+   "id": "scalenus_medius",
+   "name": "Scalenus medius",
+   "group": "muscle",
+   "sources": [
+    "Scalenus medius muscle.{lr}"
+   ],
+   "colour": "#c87800"
+  },
+  {
+   "id": "scalenus_posterior",
+   "name": "Scalenus posterior",
+   "group": "muscle",
+   "sources": [
+    "Scalenus posterior muscle.{lr}"
+   ],
+   "colour": "#7850a0"
+  },
+  {
+   "id": "omohyoid",
+   "name": "Omohyoid",
+   "group": "muscle",
+   "sources": [
+    "Omohyoid muscle.{lr}"
+   ],
+   "colour": "#00f078"
+  },
+  {
+   "id": "sternohyoid",
+   "name": "Sternohyoid",
+   "group": "muscle",
+   "sources": [
+    "Sternohyoid muscle.{lr}"
+   ],
+   "colour": "#c850c8"
+  },
+  {
+   "id": "sternothyroid",
+   "name": "Sternothyroid",
+   "group": "muscle",
+   "sources": [
+    "Sternothyroid muscle.{lr}"
+   ],
+   "colour": "#a0f0f0"
+  },
+  {
+   "id": "thyrohyoid",
+   "name": "Thyrohyoid",
+   "group": "muscle",
+   "sources": [
+    "Thyrohyoid muscle.{lr}"
+   ],
+   "colour": "#f0f078"
+  },
+  {
+   "id": "digastric",
+   "name": "Digastric",
+   "group": "muscle",
+   "sources": [
+    "Anterior belly of digastric muscle.{lr}",
+    "Intermediate tendon of digastric muscle.{lr}",
+    "Posterior belly of digastric muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#0000a0"
+  },
+  {
+   "id": "mylohyoid",
+   "name": "Mylohyoid",
+   "group": "muscle",
+   "sources": [
+    "Mylohyoid muscle.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#00a0a0"
+  },
+  {
+   "id": "stylohyoid",
+   "name": "Stylohyoid",
+   "group": "muscle",
+   "sources": [
+    "Stylohyoid muscle.{lr}"
+   ],
+   "colour": "#002878"
+  },
+  {
+   "id": "longissimus_capitis",
+   "name": "Longissimus capitis",
+   "group": "muscle",
+   "sources": [
+    "Longissimus capitis muscle.{lr}"
+   ],
+   "colour": "#f0a078"
+  },
+  {
+   "id": "splenius_cervicis",
+   "name": "Splenius cervicis",
+   "group": "muscle",
+   "sources": [
+    "Splenius colli muscle.{lr}"
+   ],
+   "colour": "#5050c8"
+  },
+  {
+   "id": "deep_neck_extensors",
+   "name": "Semispinalis & multifidus cervicis",
+   "group": "muscle",
+   "sources": [
+    "Semispinalis colli muscle.{lr}",
+    "Multifidus colli muscle.{lr}"
+   ],
+   "colour": "#78a028"
+  },
+  {
+   "id": "prevertebral",
+   "name": "Longus capitis & longus colli",
+   "group": "muscle",
+   "sources": [
+    "Longus capitis muscle.{lr}",
+    "Longus colli muscle.{lr}"
+   ],
+   "colour": "#00a028"
+  },
+  {
+   "id": "pharyngeal_constrictors",
+   "name": "Pharyngeal constrictors",
+   "group": "muscle",
+   "sources": [
+    "Inferior pharyngeal constrictor.{lr}",
+    "Middle pharyngeal constrictor.{lr}"
+   ],
+   "colour": "#f0c878"
+  },
+  {
+   "id": "cervical_vertebrae",
+   "name": "Cervical vertebrae (C1–C6)",
+   "group": "bone",
+   "sources": [
+    "Atlas (C1)",
+    "Axis (C2)",
+    "Vertebra C3",
+    "Vertebra C4",
+    "Vertebra C5",
+    "Vertebra C6"
+   ],
+   "colour": "#a00050"
+  },
+  {
+   "id": "thyroid_cartilage",
+   "name": "Thyroid cartilage",
+   "group": "cartilage",
+   "sources": [
+    "Thyroid cartilage"
+   ],
+   "colour": "#78c8a0"
+  },
+  {
+   "id": "cricoid_cartilage",
+   "name": "Cricoid cartilage",
+   "group": "cartilage",
+   "sources": [
+    "Cricoid cartilage"
+   ],
+   "colour": "#a078f0"
+  },
+  {
+   "id": "hyoid",
+   "name": "Hyoid bone",
+   "group": "bone",
+   "sources": [
+    "Hyoid bone"
+   ],
+   "colour": "#50c828"
+  },
+  {
+   "id": "alar_cartilage",
+   "name": "Major alar cartilage",
+   "group": "cartilage",
+   "sources": [
+    "Major alar cartilage.{lr}"
+   ],
+   "colour": "#a0a000"
+  },
+  {
+   "id": "lateral_nasal_cartilage",
+   "name": "Lateral nasal cartilage",
+   "group": "cartilage",
+   "sources": [
+    "Lateral process of nasal septal cartilage.{lr}"
+   ],
+   "colour": "#50c878"
+  },
+  {
+   "id": "septal_cartilage",
+   "name": "Septal cartilage",
+   "group": "cartilage",
+   "sources": [
+    "Nasal septal cartilage"
+   ],
+   "colour": "#a0c8f0"
+  },
+  {
+   "id": "eyeball",
+   "name": "Eyeball",
+   "group": "other",
+   "sources": [
+    "Sclera.{lr}",
+    "Cornea.{lr}"
+   ],
+   "colour": "#a0a0f0"
+  },
+  {
+   "id": "frontal_bone",
+   "name": "Frontal bone",
+   "group": "bone",
+   "sources": [
+    "Frontal bone"
+   ],
+   "colour": "#782800"
+  },
+  {
+   "id": "parietal_bone",
+   "name": "Parietal bone",
+   "group": "bone",
+   "sources": [
+    "Parietal bone.{lr}"
+   ],
+   "colour": "#c8f0a0"
+  },
+  {
+   "id": "occipital_bone",
+   "name": "Occipital bone",
+   "group": "bone",
+   "sources": [
+    "Occipital bone"
+   ],
+   "colour": "#a07850"
+  },
+  {
+   "id": "temporal_bone",
+   "name": "Temporal bone",
+   "group": "bone",
+   "sources": [
+    "Temporal bone.{lr}"
+   ],
+   "colour": "#f078a0"
+  },
+  {
+   "id": "sphenoid_bone",
+   "name": "Sphenoid bone",
+   "group": "bone",
+   "sources": [
+    "Sphenoid bone"
+   ],
+   "colour": "#f00078"
+  },
+  {
+   "id": "zygomatic_bone",
+   "name": "Zygomatic bone",
+   "group": "bone",
+   "sources": [
+    "Zygomatic bone.{lr}"
+   ],
+   "colour": "#00f0f0"
+  },
+  {
+   "id": "maxilla",
+   "name": "Maxilla",
+   "group": "bone",
+   "sources": [
+    "Maxilla.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#7800c8"
+  },
+  {
+   "id": "nasal_bone",
+   "name": "Nasal bone",
+   "group": "bone",
+   "sources": [
+    "Nasal bone.{lr}"
+   ],
+   "colour": "#c85000"
+  },
+  {
+   "id": "lacrimal_bone",
+   "name": "Lacrimal bone",
+   "group": "bone",
+   "sources": [
+    "Lacrimal bone.{lr}"
+   ],
+   "colour": "#a0c828"
+  },
+  {
+   "id": "mandible",
+   "name": "Mandible",
+   "group": "bone",
+   "sources": [
+    "Mandible"
+   ],
+   "region": "mouth_chin",
+   "colour": "#c85050"
+  },
+  {
+   "id": "upper_teeth",
+   "name": "Upper teeth",
+   "group": "tooth",
+   "sources": [
+    "Upper medial incisor.{lr}",
+    "Upper lateral incisor.{lr}",
+    "Upper canine.{lr}",
+    "Upper first premolar.{lr}",
+    "Upper second premolar.{lr}",
+    "Upper first molar tooth.{lr}",
+    "Upper second molar tooth.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#782850"
+  },
+  {
+   "id": "lower_teeth",
+   "name": "Lower teeth",
+   "group": "tooth",
+   "sources": [
+    "Lower medial incisor.{lr}",
+    "Lower lateral incisor.{lr}",
+    "Lower canine.{lr}",
+    "Lower first premolar.{lr}",
+    "Lower second premolar.{lr}",
+    "Lower first molar tooth.{lr}",
+    "Lower second molar tooth.{lr}"
+   ],
+   "region": "mouth_chin",
+   "colour": "#f000c8"
+  },
+  {
+   "id": "neck_cut",
+   "name": "Neck cut surface",
+   "group": "other",
+   "sources": [],
+   "colour": "#808080"
+  }
+ ]
+}

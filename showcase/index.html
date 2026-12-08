@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy ID Maps</title>
+<meta name="description" content="Interactive 3D viewer of an écorché head and a skull with flat-colour anatomy ID maps: one exact colour per muscle or bone, borders that follow the forms, checked by a validator.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Écorché head and skull: anatomy ID maps">
+<meta property="og:description" content="Flat-colour muscle and bone ID maps on an écorché head and a skull, made in Blender. Rotate the models, compare rough and clean maps, read any texel.">
+<meta name="claude:search" content="Interactive 3D viewer of an écorché head and a human skull painted with flat-colour anatomy ID maps, one exact colour per muscle or bone. Hover or tap the model to read which structure each point belongs to, compare a rough starting map with a clean map side by side, inspect the flat UV map texel by texel, and isolate the mouth and chin. Includes the colour key, QA results with targets, how a trial would run, and credits, laid out like an anatomy atlas plate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a precise sample of craft shown to a client
+   IDEA an anatomy atlas plate - the specimen large, its legend beside it
+   PICTURE the live 3D specimen wearing its ID map; pointing at it names the structure
+   COLOUR white plate, ink #10131a, carmine #c1121f for what matters, prussian #0b4f8a; specimen on graphite
+   TYPE Literata 600 display + Literata text, mono for colour codes
+   LAYOUT laptop: title row, specimen 2/3 + legend 1/3; phone: title, specimen, controls, legend */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--mute:light-dark(#5a606b,#9aa0aa);--line:light-dark(#dfe1e5,#272b33);--panel:light-dark(#f5f6f7,#161a21);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2f0);--ok:light-dark(#1d6b3a,#5cc98a);--stage:#22252b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,2.4vw,28px);line-height:1.15;font-weight:600;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 10px;font-weight:600}
+.lede{color:var(--mute);font-size:18px;max-width:62ch}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* header */
+.top{padding-bottom:0}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-bottom:18px;margin-bottom:clamp(20px,3vw,40px);border-bottom:1px solid var(--line);font-size:14px}
+.nav .brand{font-weight:600;margin-right:auto}
+.nav a{color:var(--mute);text-decoration:none;padding:6px 0}
+.nav a:hover{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.facts div{padding:12px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.25}
+
+/* plate */
+.plate{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;margin-top:8px;height:clamp(600px,calc(100vh - 40px),820px)}
+.stage{position:relative;background:var(--stage);border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;color:#e3e5e9;height:100%}
+.stage:fullscreen{border-radius:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#uv{cursor:grab}#uv.grab{cursor:grabbing}
+.tb{position:absolute;display:flex;gap:6px;z-index:3;align-items:center}
+.tl{left:12px;top:12px}.tr{right:12px;top:12px}
+.bl{left:12px;right:12px;bottom:12px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.bl::-webkit-scrollbar{display:none}
+.dk{font:inherit;font-size:13px;height:34px;padding:0 12px;border-radius:17px;border:1px solid #41464f;background:rgba(22,24,29,.78);color:#e3e5e9;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dk:hover{border-color:#6b717c}
+.dk[aria-pressed=true]{background:#eceef1;color:#14161b;border-color:#eceef1}
+.dk.ic{width:34px;padding:0;justify-content:center}
+.dk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dgrp{display:inline-flex;padding:2px;border-radius:19px;background:rgba(22,24,29,.78);border:1px solid #41464f;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dgrp .dk{border:0;background:transparent;height:30px}
+.dgrp .dk[aria-pressed=true]{background:#eceef1}
+.zoomlab{font:12px var(--mono);color:#d8dbe0;padding:4px 8px;white-space:nowrap;background:rgba(22,24,29,.78);border-radius:4px}
+.hint{position:absolute;left:14px;top:58px;color:#aeb3bb;font-size:13px;pointer-events:none;transition:opacity .6s;z-index:2;max-width:calc(100% - 28px)}
+.hint.gone{opacity:0}
+.load{position:absolute;inset:auto 16px 64px 16px;color:#d8dbe0;font-size:14px;z-index:2}
+.bar{height:3px;background:#3a3e46;margin-top:6px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#ff5a63;transition:width .15s}
+.split{position:absolute;top:0;bottom:0;left:50%;width:0;z-index:2;pointer-events:none}
+.split::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.split .lbl{position:absolute;top:58px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(22,24,29,.78);padding:3px 8px;border-radius:3px;white-space:nowrap}
+.split .l{right:10px}.split .r{left:10px}
+.handle{all:unset;pointer-events:auto;position:absolute;top:50%;left:-20px;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:#14161b;display:grid;place-items:center;cursor:ew-resize;box-shadow:0 2px 10px rgba(0,0,0,.35);touch-action:none}
+.handle:focus-visible{outline:3px solid #6fb2f0;outline-offset:2px}
+.handle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* side panel */
+.side{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;height:100%}
+.sec{padding:12px 16px;border-bottom:1px solid var(--line)}
+.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:600}
+.seg{display:flex;padding:3px;gap:2px;border-radius:7px;background:var(--panel);border:1px solid var(--line)}
+.seg button{flex:1 1 auto;font:inherit;font-size:14px;min-height:36px;padding:4px 8px;border:0;border-radius:5px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px var(--line);font-weight:600}
+.mapnote{font-size:13.5px;color:var(--mute);margin:8px 0 0;line-height:1.45}
+.row2{display:flex;gap:8px;align-items:center}
+.row2 .btn{flex:1 1 auto;justify-content:center}
+.btn{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--mute)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{border-color:var(--red);color:var(--red)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selinfo{font-size:13px;color:var(--mute);margin-left:auto}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.read{background:var(--panel);min-height:84px;flex:none;display:flex;align-items:center}
+.read .row{display:flex;gap:12px;align-items:center;width:100%}
+.sw{width:22px;height:16px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.read .sw{width:44px;height:44px;border-radius:5px}
+.read b{display:block;font-size:18px;line-height:1.2}
+.read small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45}
+.read .warn{color:var(--red)}
+.read .ph{margin:0;color:var(--mute);font-size:14px}
+.mono{font-family:var(--mono);font-size:.92em}
+.tag{display:inline-block;font:600 11px/1 Literata,Georgia,serif;letter-spacing:.04em;padding:3px 6px;border-radius:3px;color:var(--red);box-shadow:inset 0 0 0 1px currentColor;vertical-align:1px;white-space:nowrap}
+.keysec{display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:0;border-bottom:0}
+.chips{display:flex;gap:6px;margin:0 -16px 10px;padding:0 16px 2px;overflow-x:auto;scrollbar-width:thin}
+.chips .chip{flex:none}
+.chip{font:inherit;font-size:13px;min-height:30px;padding:2px 10px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip span{color:var(--mute);margin-left:3px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.7}
+.search{font:inherit;font-size:15px;min-height:38px;width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin-bottom:6px}
+.key{list-style:none;margin:0 -16px;padding:0;overflow:auto;flex:1;min-height:96px;border-top:1px solid var(--line)}
+.key button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:7px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.key button:hover{background:var(--panel)}
+.key button[aria-pressed=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--red)}
+.key button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.key .nm{flex:1}
+.key code{color:var(--mute);font:12px var(--mono)}
+.key .empty{padding:14px 16px;color:var(--mute);font-size:14px}
+.keyfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);margin:0 -16px;background:var(--panel)}
+.keyfoot .btn{min-height:32px;font-size:13px;padding:2px 10px}
+.keyfoot .count{font-size:13px;color:var(--mute);margin-right:auto}
+.toast{font-size:13px;color:var(--ok)}
+
+/* sections */
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+figure{margin:0}
+.ba{position:relative}
+.ba img{max-width:100%;width:100%;height:auto;display:block;border-radius:8px}
+.ba .cap{position:absolute;top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(22,24,29,.78);padding:3px 8px;border-radius:3px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{border-left:3px solid var(--red);padding-left:12px}
+ul.facts-list{margin:0 0 14px;padding:0;list-style:none}
+ul.facts-list li{padding-left:22px;position:relative;margin-bottom:6px;max-width:66ch}
+ul.facts-list li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.pill{font-size:14px;padding:5px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.pill b{font-weight:600}
+.scroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;white-space:normal;position:sticky;left:0;background:var(--bg);min-width:15em}
+td:first-child small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+thead th{font-weight:600;font-size:13px;color:var(--mute);vertical-align:bottom;background:var(--panel)}
+thead th:first-child{background:var(--panel)}
+thead th span{display:block;font-size:12px;font-weight:400}
+td.tgt{color:var(--mute);font-size:14px}
+.ok,.no{display:inline-block;width:18px;font-weight:600}
+.ok{color:var(--ok)}.no{color:var(--red)}
+td.bad{color:var(--red)}
+.tblnote{font-size:13.5px;color:var(--mute);margin-top:10px}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:12px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:13px;color:var(--red);font-weight:600;margin-bottom:6px;letter-spacing:.06em}
+.steps p{font-size:15px;color:var(--mute);margin:0}
+ol.plain{padding-left:1.2em;margin:0}ol.plain li{margin-bottom:8px;max-width:68ch}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:90ch}
+
+@media(max-width:1060px){.plate{grid-template-columns:minmax(0,1fr) 330px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .plate{grid-template-columns:minmax(0,1fr);height:auto}
+  .stage{height:min(72vh,560px)}
+  .side{height:auto}
+  .key{flex:none;max-height:340px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .nav a{display:none}
+  .stage{height:440px}
+  .hint{display:none}
+  .split .lbl{top:56px}
+  table{font-size:14px}th,td{padding:8px 10px}
+  th:first-child,td:first-child{min-width:10.5em}
+  td:first-child small{display:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .facts dd{font-size:17px}
+}
+@media(pointer:coarse){.dk{height:40px}.dk.ic{width:40px}.dgrp .dk{height:36px}.seg button{min-height:42px}.chip{min-height:36px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <nav class="nav" aria-label="Sections">
+    <span class="brand">Anatomy ID maps</span>
+    <a href="#viewer">Viewer</a><a href="#trial-area">Trial area</a><a href="#qa-sec">Quality checks</a><a href="#approach">How the trial runs</a><a href="#process">Set-up</a>
+  </nav>
+  <p class="kicker">Practice project · Blender 5.0 · flat-colour ID maps</p>
+  <h1>Écorché head and skull: anatomy ID maps</h1>
+  <p class="lede">Every point of each model carries one exact colour that says which muscle or bone it belongs to. Point at the model to read the map the way an app would. Rebuilt in Blender from open anatomy data as a full rehearsal of an ID-map repaint job.</p>
+  <dl class="facts">
+    <div><dt>Structures in the keys</dt><dd id="fKey">62 head · 16 skull</dd></div>
+    <div><dt>Delivery meshes</dt><dd id="fTris">106k · 128k tris</dd></div>
+    <div><dt>Map</dt><dd id="fMap">2048 px PNG</dd></div>
+    <div><dt>Left/right symmetry</dt><dd id="fSym">99.98 %</dd></div>
+  </dl>
+</div></header>
+
+<main>
+<section class="band" id="viewer" aria-label="3D viewer"><div class="wrap plate">
+  <div class="stage" id="stage">
+    <canvas id="uv" hidden aria-label="Flat UV map, drag to pan, scroll to zoom"></canvas>
+    <div class="tb tl"><div class="dgrp" role="group" aria-label="View"><button class="dk" data-s="3d" aria-pressed="true">3D</button><button class="dk" data-s="uv" aria-pressed="false">UV map</button></div></div>
+    <div class="tb tr">
+      <button class="dk ic" id="spin" aria-pressed="false" title="Turntable" aria-label="Turntable"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></button>
+      <button class="dk ic" id="fs" aria-pressed="false" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div class="tb bl" id="tb3d" role="group" aria-label="Camera">
+      <button class="dk" data-view="three">¾ view</button><button class="dk" data-view="front">Front</button><button class="dk" data-view="side">Side</button><button class="dk" data-view="back">Back</button><button class="dk" data-view="below">Below</button><button class="dk" data-view="mouth">Mouth and chin</button>
+    </div>
+    <div class="tb bl" id="tbuv" role="group" aria-label="Zoom" hidden>
+      <button class="dk ic" id="zOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="dk ic" id="zIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button class="dk" id="zFit">Fit</button><button class="dk" id="zPix">Pixel close-up</button><span class="zoomlab" id="zLab"></span>
+    </div>
+    <div class="split" id="split" hidden><span class="lbl l" id="splitL">Rough</span><span class="lbl r" id="splitR">Clean</span>
+      <button class="handle" id="handle" role="slider" aria-label="Divider between the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></button></div>
+    <div class="hint" id="hint"></div>
+    <div class="load" id="load"><span id="loadtxt">Loading…</span><div class="bar"><i id="loadbar"></i></div></div>
+  </div>
+
+  <aside class="side" aria-label="Controls and colour key">
+    <div class="sec">
+      <p class="lab">Model</p>
+      <div class="seg" id="segModel"><button data-m="ecorche_head" aria-pressed="true">Écorché head</button><button data-m="skull" aria-pressed="false">Skull</button></div>
+    </div>
+    <div class="sec">
+      <p class="lab">Map</p>
+      <div class="seg" id="segMap">
+        <button data-v="rough" aria-pressed="false">Rough</button>
+        <button data-v="ref" aria-pressed="true">Clean</button>
+        <button data-v="painted" aria-pressed="false" hidden>Hand-painted</button>
+        <button data-v="cmp" aria-pressed="false">Compare</button>
+        <button data-v="clay" aria-pressed="false">Forms</button>
+      </div>
+      <p class="mapnote" id="mapnote"></p>
+      <div class="row2" style="margin-top:10px"><button class="btn" id="trial">Isolate mouth and chin</button><button class="btn" id="clear" disabled>Show all</button></div>
+    </div>
+    <div class="sec read" id="read" aria-live="polite"></div>
+    <div class="sec keysec">
+      <p class="lab">Colour key</p>
+      <div class="chips" id="chips" role="group" aria-label="Filter the key"></div>
+      <input class="search" id="filter" type="search" placeholder="Find a structure" aria-label="Find a structure">
+      <ul class="key" id="key" aria-label="Structures (Ctrl or Shift + click to pick several)"></ul>
+      <div class="keyfoot"><span class="count" id="keycount"></span><span class="toast" id="toast" aria-live="polite"></span><button class="btn" id="copy" title="Copy the colour key as CSV">Copy key CSV</button><a class="btn" id="dl" download>Download map</a></div>
+    </div>
+  </aside>
+</div></section>
+
+<section class="band alt" id="trial-area"><div class="wrap two">
+  <div>
+    <p class="kicker">Trial area</p>
+    <h2>Borders that follow the forms</h2>
+    <p>The mouth and chin are the densest part of the head: orbicularis oris, the modiolus where six muscles converge, depressor anguli oris over depressor labii inferioris, mentalis in the gap between them, and the mandible and teeth.</p>
+    <p>A rough map has stair-stepped, blurred and asymmetric borders, and its blended edge pixels are colours that exist in no key. In <em>Compare</em> mode, point at a border on the rough side to see one.</p>
+    <p class="note">The clean map shown here is computed from the separate anatomy meshes. It is the target a hand-painted map is checked against.</p>
+    <p style="margin-top:18px"><button class="btn pri" id="see3d">Compare the mouth and chin in 3D</button></p>
+  </div>
+  <figure>
+    <div class="ba"><img src="before_after_mouth_chin.jpg" alt="Mouth and chin of the écorché head, rough starting map on the left and clean map on the right" width="1612" height="800" loading="lazy"><span class="cap" style="left:10px">Rough</span><span class="cap" style="left:calc(50% + 10px)">Clean</span></div>
+    <figcaption>Same mesh, same UVs, same colour key. Only the borders differ.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="qa-sec"><div class="wrap">
+  <p class="kicker">Quality checks</p>
+  <h2>Every map is checked before it goes out</h2>
+  <p>A validation script reads the delivered PNG on the model's own UVs and tests what a client will notice. Numbers are for the 2048 px maps.</p>
+  <div class="summary" id="qasum"></div>
+  <div class="scroll"><table id="qa"><thead></thead><tbody></tbody></table></div>
+  <p class="tblnote">✓ meets the target, ✗ misses it. Seams and matching are measured against the clean map, so the clean map has no value there. The validator also has a repair mode, but it can only fill gaps; moving a border to the right place is hand work.</p>
+</div></section>
+
+<section class="band alt" id="approach"><div class="wrap">
+  <p class="kicker">How the trial runs</p>
+  <h2>From your files to a checked PNG</h2>
+  <p>The same steps as this rehearsal, applied to your OBJ, maps and key.</p>
+  <ol class="steps">
+    <li><h3>Confirm</h3><p>Colour key, map resolution, whether left and right share one ID, file naming. Questions come before any paint.</p></li>
+    <li><h3>Set up</h3><p>Your OBJ, normal and AO maps load unchanged. The key becomes a palette; Mirror X and a mouth-and-chin mask go on.</p></li>
+    <li><h3>Paint the trial</h3><p>Mouth and chin first, border by border against the sculpted forms and anatomy references, painted in 3D across UV seams.</p></li>
+    <li><h3>Check</h3><p>The PNG runs through the validator: exact key colours, no gaps, padding, seams, symmetry. The report goes with the map.</p></li>
+    <li><h3>Continue</h3><p>After your review: the rest of the head, then the skull, with the same checks each time.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="process"><div class="wrap two">
+  <div>
+    <p class="kicker">Set-up</p>
+    <h2>How this rehearsal was built</h2>
+    <ol class="plain">
+      <li>Head and neck muscles, skull bones, teeth and cartilages taken from the Z-Anatomy atlas as separate meshes.</li>
+      <li>Merged into one sculpt-like surface per model, made exactly symmetric, unwrapped, and baked to normal and AO maps, like the OBJ a client supplies.</li>
+      <li>A colour key with one distinct colour per structure: <span id="nHead">62</span> for the head, <span id="nSkull">16</span> for the skull.</li>
+      <li>A rough map to start painting from, a clean map to measure against, and a ready-to-paint Blender file with the key as a palette, X-mirror and a mouth-and-chin mask.</li>
+      <li>Painting in Blender Texture Paint: hard constant brush, anti-aliasing off, projection painting across UV seams, Mirror X.</li>
+    </ol>
+  </div>
+  <div>
+    <p class="kicker">Delivery</p>
+    <h2>What gets delivered</h2>
+    <ul class="facts-list">
+      <li>One flat-colour PNG per model at the client's resolution, 8-bit RGB.</li>
+      <li>Exact key colours only: no anti-aliased or blended edge pixels.</li>
+      <li>Every texel inside the UVs painted, colour carried 8 px past island edges.</li>
+      <li>Mesh and UVs untouched.</li>
+      <li>A QA report for each map, with the numbers shown above.</li>
+    </ul>
+    <p>Program: Blender 5.0, with Python scripts for checking. The same rules apply in Substance 3D Painter if a client prefers it.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Anatomy data: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (CC BY-SA 4.0), based on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. Models and maps on this page are derived works under CC BY-SA 4.0. Viewer built with three.js.</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+const stage = $('#stage'), read = $('#read');
+const st = {model: 'ecorche_head', view: 'ref', space: '3d', split: .5, sel: [], group: 'all', cache: {}};
+const VNAME = {ref: 'clean map', rough: 'rough map', painted: 'hand-painted map'};
+const GROUPS = {muscle: 'Muscles', bone: 'Bones', tooth: 'Teeth', cartilage: 'Cartilage', aponeurosis: 'Aponeurosis', other: 'Other'};
+const NOTES = {
+  rough: 'Today’s map, the starting point: low resolution, blurred and stair-stepped borders, off-key edge pixels.',
+  ref: 'Computed from the separate anatomy meshes: exact key colours, borders on the forms, left equals right.',
+  painted: 'Painted by hand in Blender Texture Paint, starting from the rough map.',
+  cmp: 'Drag the divider. Rough map on the left, {R} on the right, on the same mesh.',
+  clay: 'The sculpted forms with ambient occlusion only, to judge where a border should fall.'
+};
+let meta = null;
+
+/* ---------- QA table and header facts (work without WebGL) ---------- */
+const fmt = (v, d = 2) => v == null ? '–' : Number(v).toFixed(d);
+const CHECKS = [
+  {l: 'Exact key colours', s: 'Texels in no key colour (blended edges)', t: '0 %', v: c => fmt(c.off_key_pct) + ' %', ok: c => c.off_key_pct === 0},
+  {l: 'Coverage', s: 'Unpainted texels inside the UV islands', t: '0', v: c => String(c.unpainted), ok: c => c.unpainted === 0},
+  {l: 'Padding', s: 'Colour carried 8 px past island edges', t: '≥ 99 %', v: c => fmt(c.padded_pct, 1) + ' %', ok: c => c.padded_pct >= 99},
+  {l: 'Specks', s: 'Isolated single texels', t: '< 50', v: c => String(c.speckles), ok: c => c.speckles < 50},
+  {l: 'Seams', s: 'Texels that disagree across a UV seam', t: '≤ 0.5 %', v: c => c.seam_error_pct == null ? '–' : fmt(c.seam_error_pct) + ' %', ok: c => c.seam_error_pct == null ? null : c.seam_error_pct <= 0.5},
+  {l: 'Left/right symmetry', s: 'Mirror points with the same ID, measured in 3D', t: '≥ 99.5 %', v: c => fmt(c.symmetry_pct) + ' %', ok: c => c.symmetry_pct >= 99.5},
+  {l: 'Match with the clean map', s: 'All texels', t: '', v: c => c.match_pct == null ? '–' : fmt(c.match_pct, 1) + ' %', ok: () => null},
+  {l: '…in the mouth and chin', s: 'Trial-area texels only', t: '', v: c => c.match_region_pct == null ? '–' : fmt(c.match_region_pct, 1) + ' %', ok: () => null}
+];
+async function fillQA() {
+  const [h, s] = await Promise.all(['ecorche_head', 'skull'].map(k => fetch('models/' + k + '.json').then(r => r.json())));
+  const cols = [];
+  for (const [m, name] of [[h, 'Head'], [s, 'Skull']]) {
+    cols.push({h: name, sub: 'clean', c: m.qa.reference});
+    if (m.qa.painted) cols.push({h: name, sub: 'hand-painted', c: m.qa.painted});
+    cols.push({h: name, sub: 'rough', c: m.qa.rough});
+  }
+  $('#qa thead').innerHTML = '<tr><th>Check</th><th>Target</th>' + cols.map(c => '<th>' + esc(c.h) + '<span>' + esc(c.sub) + '</span></th>').join('') + '</tr>';
+  $('#qa tbody').innerHTML = CHECKS.map(k => '<tr><td>' + esc(k.l) + '<small>' + esc(k.s) + '</small></td><td class="tgt">' + esc(k.t) + '</td>' +
+    cols.map(c => { const ok = k.ok(c.c); const mark = ok === true ? '<span class="ok" aria-hidden="true">✓</span><span class="vh">pass </span>' : ok === false ? '<span class="no" aria-hidden="true">✗</span><span class="vh">fail </span>' : '';
+      return '<td class="' + (ok === false ? 'bad' : '') + '">' + mark + esc(k.v(c.c)) + '</td>'; }).join('') + '</tr>').join('');
+  const fails = c => CHECKS.filter(k => k.ok(c) === false).length, total = c => CHECKS.filter(k => k.ok(c) != null).length;
+  $('#qasum').innerHTML = cols.map(c => { const f = fails(c.c), n = total(c.c);
+    return '<span class="pill">' + esc(c.h + ', ' + c.sub) + ': <b class="' + (f ? 'no' : 'ok') + '" style="width:auto">' + (f ? f + ' of ' + n + ' checks fail' : 'all ' + n + ' checks pass') + '</b></span>'; }).join('');
+  $('#fKey').textContent = h.key.length + ' head · ' + s.key.length + ' skull';
+  $('#fTris').textContent = Math.round(h.tris / 1000) + 'k · ' + Math.round(s.tris / 1000) + 'k tris';
+  $('#fMap').textContent = h.map_size + ' px PNG';
+  $('#fSym').textContent = fmt(Math.min(h.qa.reference.symmetry_pct, s.qa.reference.symmetry_pct)) + ' %';
+  $('#nHead').textContent = h.key.length; $('#nSkull').textContent = s.key.length;
+}
+fillQA().catch(() => {});
+
+let gl = true;
+try { const t = document.createElement('canvas'); gl = !!(t.getContext('webgl') || t.getContext('experimental-webgl')); } catch (e) { gl = false; }
+if (!gl || !window.THREE) {
+  $('#loadtxt').textContent = 'This browser cannot show 3D here. The before/after image below shows the same maps.';
+  $('#loadbar').parentNode.remove();
+  $$('.tb').forEach(e => e.hidden = true);
+} else {
+
+/* ---------- renderer ---------- */
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0x22252b);
+stage.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-label', '3D model, drag to turn');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.12;
+controls.autoRotateSpeed = 1.4;
+
+const MAXSEL = 24;
+const uni = {
+  idMap: {value: null}, idMap2: {value: null}, aoMap: {value: null}, useId: {value: 1}, cmp: {value: 0}, splitX: {value: 0},
+  sel: {value: Array.from({length: MAXSEL}, () => new THREE.Vector3())}, nSel: {value: 0},
+  hov: {value: new THREE.Vector3()}, hasHov: {value: 0}
+};
+const mat = new THREE.ShaderMaterial({
+  uniforms: uni,
+  vertexShader: 'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader: `uniform sampler2D idMap;uniform sampler2D idMap2;uniform sampler2D aoMap;uniform float useId;uniform float cmp;uniform float splitX;uniform vec3 sel[${MAXSEL}];uniform int nSel;uniform vec3 hov;uniform float hasHov;
+varying vec2 vUv;varying vec3 vN;
+void main(){vec3 id=(cmp>.5&&gl_FragCoord.x<splitX)?texture2D(idMap2,vUv).rgb:texture2D(idMap,vUv).rgb;float ao=texture2D(aoMap,vUv).r;
+vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(.35,.55,1.))),0.);float f=max(dot(n,normalize(vec3(-.6,.2,.4))),0.);
+float shade=(.42+.5*d+.12*f)*(.4+.6*ao);
+vec3 base=useId>.5?id:vec3(.86,.84,.8);
+bool on=false;for(int i=0;i<${MAXSEL};i++){if(i>=nSel)break;if(distance(id,sel[i])<.004)on=true;}
+if(nSel>0&&!on)base=mix(vec3(.42),base,.1);
+vec3 c=base*shade;
+if(hasHov>.5&&distance(id,hov)<.004)c=mix(c,vec3(1.),.3);
+gl_FragColor=vec4(c,1.);}`
+});
+let mesh = null;
+const cur = () => st.cache[st.model];
+
+/* ---------- loading ---------- */
+async function fetchBytes(url, label) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  const total = +r.headers.get('Content-Length') || 0;
+  if (!r.body || !r.body.getReader) return r.arrayBuffer();
+  const rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await rd.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    $('#loadtxt').textContent = label + ' · ' + (got / 1e6).toFixed(1) + (total ? ' of ' + (total / 1e6).toFixed(1) : '') + ' MB';
+    if (total) $('#loadbar').style.width = (100 * got / total).toFixed(1) + '%';
+  }
+  const out = new Uint8Array(got); let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out.buffer;
+}
+async function loadImage(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  const img = new Image();
+  img.src = URL.createObjectURL(await r.blob());
+  await img.decode();
+  return img;
+}
+function texture(img, nearest) {
+  const t = new THREE.Texture(img);
+  t.magFilter = t.minFilter = nearest ? THREE.NearestFilter : THREE.LinearFilter;
+  t.generateMipmaps = false;
+  t.needsUpdate = true;
+  return t;
+}
+function pixels(img) {
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d', {willReadFrequently: true});
+  x.drawImage(img, 0, 0);
+  return {w: img.width, h: img.height, d: x.getImageData(0, 0, img.width, img.height).data};
+}
+const rgbOf = hex => parseInt(hex.slice(1), 16);
+
+async function loadModel(name) {
+  if (st.cache[name]) return st.cache[name];
+  $('#load').style.display = ''; $('#loadbar').style.width = '0';
+  const m = await (await fetch('models/' + name + '.json')).json();
+  const raw = await fetchBytes('models/' + name + '_geo.json', 'Loading the ' + (name === 'skull' ? 'skull' : 'head'));
+  const bin = atob(JSON.parse(new TextDecoder().decode(raw)).b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const buf = u8.buffer;
+  $('#loadtxt').textContent = 'Loading maps…';
+  const n = m.verts, t = m.tris;
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(buf, 0, n * 3), nrm = new Float32Array(buf, n * 12, n * 3), uv = new Float32Array(buf, n * 24, n * 2);
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, n * 32, t * 3), 1));
+  g.computeBoundingSphere(); g.computeBoundingBox();
+  const names = ['ref', 'rough', 'ao'].concat(m.painted ? ['painted'] : []);
+  const imgs = await Promise.all(names.map(v => loadImage('models/' + name + '_' + v + (v === 'ao' ? '.jpg' : '.png'))));
+  const img = {}, tex = {};
+  names.forEach((v, i) => { img[v] = imgs[i]; tex[v] = texture(imgs[i], v !== 'ao'); });
+  const e = {meta: m, geo: g, img, tex, px: {}, dim: {}, keyByRgb: new Map(m.key.map(k => [rgbOf(k.hex), k])),
+             size: g.boundingBox.getSize(new THREE.Vector3())};
+  // where the mouth and chin are: front-facing vertices whose clean-map colour is a trial structure
+  const px = e.px.ref = pixels(img.ref);
+  const trial = new Set(m.key.filter(k => k.trial).map(k => rgbOf(k.hex)));
+  const sum = new THREE.Vector3(), sq = new THREE.Vector3(); let cnt = 0;
+  for (let i = 0; i < n; i++) {
+    if (nrm[i * 3 + 2] < 0.3) continue;
+    const x = Math.min(px.w - 1, Math.floor(uv[i * 2] * px.w)), y = Math.min(px.h - 1, Math.floor((1 - uv[i * 2 + 1]) * px.h));
+    const j = (y * px.w + x) * 4;
+    if (!trial.has((px.d[j] << 16) | (px.d[j + 1] << 8) | px.d[j + 2])) continue;
+    const a = pos[i * 3], b = pos[i * 3 + 1], c = pos[i * 3 + 2];
+    sum.x += a; sum.y += b; sum.z += c; sq.x += a * a; sq.y += b * b; sq.z += c * c; cnt++;
+  }
+  if (cnt) {
+    const c = sum.clone().divideScalar(cnt);
+    const sd = new THREE.Vector3(Math.sqrt(Math.max(sq.x / cnt - c.x * c.x, 0)), Math.sqrt(Math.max(sq.y / cnt - c.y * c.y, 0)), Math.sqrt(Math.max(sq.z / cnt - c.z * c.z, 0)));
+    e.mouth = {c, s: sd.multiplyScalar(3.2)};
+  }
+  st.cache[name] = e;
+  return e;
+}
+
+/* ---------- state → view ---------- */
+const right = () => cur() && cur().tex.painted ? 'painted' : 'ref';
+const mainV = () => st.view === 'cmp' ? right() : st.view === 'clay' ? 'ref' : st.view;
+function px(v) { const e = cur(); if (!e.px[v]) e.px[v] = pixels(e.img[v]); const p = e.px[v]; p.v = v; return p; }
+function hexVec(hex) { const v = rgbOf(hex); return new THREE.Vector3((v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255); }
+
+function applySel() {
+  const n = Math.min(st.sel.length, MAXSEL);
+  for (let i = 0; i < n; i++) uni.sel.value[i].copy(hexVec(st.sel[i].hex));
+  uni.nSel.value = n;
+  const trialIds = meta ? meta.key.filter(k => k.trial).map(k => k.id).join() : '';
+  $('#trial').classList.toggle('on', !!st.sel.length && st.sel.map(k => k.id).join() === trialIds);
+  $('#clear').disabled = !st.sel.length;
+  $('#clear').textContent = st.sel.length ? 'Show all · ' + st.sel.length + ' isolated' : 'Show all';
+  const ids = new Set(st.sel.map(k => k.id));
+  $$('#key button').forEach(b => b.setAttribute('aria-pressed', ids.has(b.dataset.id)));
+  uvDirty = true;
+}
+function applyView() {
+  const e = cur(); if (!e) return;
+  uni.idMap.value = e.tex[mainV()];
+  uni.idMap2.value = e.tex.rough;
+  uni.aoMap.value = e.tex.ao;
+  uni.useId.value = st.view === 'clay' ? 0 : 1;
+  uni.cmp.value = st.view === 'cmp' ? 1 : 0;
+  $$('#segMap button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.view));
+  $('#split').hidden = st.view !== 'cmp';
+  if (st.view === 'cmp') hideHint();
+  $('#splitR').textContent = right() === 'painted' ? 'Hand-painted' : 'Clean';
+  $('#mapnote').textContent = NOTES[st.view].replace('{R}', VNAME[right()]);
+  const dv = mainV();
+  $('#dl').href = 'models/' + st.model + '_' + dv + '.png';
+  $('#dl').setAttribute('download', st.model + '_idmap_' + (dv === 'ref' ? 'clean' : dv) + '.png');
+  $('#dl').textContent = 'Download PNG';
+  $('#dl').title = 'Download the ' + VNAME[dv] + ' (' + (cur().meta.map_size) + ' px)';
+  placeSplit(); uvDirty = true; dirty = true;
+}
+function renderChips() {
+  const cnt = {}; meta.key.forEach(k => cnt[k.group] = (cnt[k.group] || 0) + 1);
+  const nt = meta.key.filter(k => k.trial).length;
+  const opts = [['all', 'All', meta.key.length]].concat(nt ? [['trial', st.model === 'skull' ? 'Jaw and teeth' : 'Mouth and chin', nt]] : [],
+    Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(g => [g, GROUPS[g] || g, cnt[g]]));
+  if (!opts.some(o => o[0] === st.group)) st.group = 'all';
+  $('#chips').innerHTML = opts.length > 2 ? opts.map(([g, l, c]) => '<button class="chip" data-g="' + esc(g) + '" aria-pressed="' + (g === st.group) + '">' + esc(l) + '<span>' + c + '</span></button>').join('') : '';
+}
+function renderKey() {
+  const q = $('#filter').value.trim().toLowerCase();
+  const list = meta.key.filter(k => (!q || k.name.toLowerCase().includes(q) || k.hex.includes(q)) &&
+    (st.group === 'all' || (st.group === 'trial' ? k.trial : k.group === st.group)));
+  $('#key').innerHTML = list.length ? list.map(k => '<li><button data-id="' + esc(k.id) + '" aria-pressed="false"><span class="sw" style="background:' + esc(k.hex) + '"></span><span class="nm">' +
+    esc(k.name) + '</span>' + (k.trial && meta.model !== 'skull' ? '<span class="tag" title="Mouth and chin trial area">trial</span>' : '') + '<code>' + esc(k.hex) + '</code></button></li>').join('')
+    : '<li class="empty">No structure matches.</li>';
+  $('#keycount').textContent = list.length === meta.key.length ? meta.key.length + ' structures' : list.length + ' of ' + meta.key.length;
+  applySel();
+}
+
+/* ---------- camera ---------- */
+const DIRS = {three: [.42, .08, .9], front: [0, 0, 1], side: [1, .02, 0], back: [0, .05, -1], below: [.12, -.8, .6], mouth: [.32, -.04, 1]};
+function fitDist(size, dir, margin) {
+  const fwd = dir.clone().normalize();
+  const rt = new THREE.Vector3(0, 1, 0).cross(fwd); if (rt.lengthSq() < 1e-6) rt.set(1, 0, 0); rt.normalize();
+  const up = fwd.clone().cross(rt).normalize();
+  let hx = 0, hy = 0, hz = 0;
+  for (const sx of [-.5, .5]) for (const sy of [-.5, .5]) for (const sz of [-.5, .5]) {
+    const c = new THREE.Vector3(sx * size.x, sy * size.y, sz * size.z);
+    hx = Math.max(hx, Math.abs(c.dot(rt))); hy = Math.max(hy, Math.abs(c.dot(up))); hz = Math.max(hz, c.dot(fwd));
+  }
+  const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), th = tv * camera.aspect;
+  return Math.max(hx / th, hy / tv) * margin + hz;
+}
+let tween = null;
+function goView(name, instant) {
+  const e = cur(); if (!e) return;
+  const dir = new THREE.Vector3(...DIRS[name]).normalize();
+  let tgt = new THREE.Vector3(), size = e.size, margin = 1.1;
+  if (name === 'mouth' && e.mouth) { tgt = e.mouth.c.clone(); size = e.mouth.s; margin = 1.25; }
+  const pos = tgt.clone().add(dir.clone().multiplyScalar(fitDist(size, dir, margin)));
+  $$('#tb3d .dk').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name));
+  if (instant || reduce) { tween = null; camera.position.copy(pos); controls.target.copy(tgt); controls.update(); dirty = true; return; }
+  tween = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), d: 700};
+}
+function stepTween(now) {
+  const k = Math.min(1, (now - tween.s) / tween.d), q = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const o0 = tween.p0.clone().sub(tween.t0), o1 = tween.p1.clone().sub(tween.t1);
+  const u0 = o0.clone().normalize(), u1 = o1.clone().normalize();
+  const rot = new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(u0, u1), q);
+  controls.target.lerpVectors(tween.t0, tween.t1, q);
+  camera.position.copy(controls.target).add(u0.applyQuaternion(rot).multiplyScalar(THREE.MathUtils.lerp(o0.length(), o1.length(), q)));
+  if (k === 1) tween = null;
+}
+function setSpin(on) { controls.autoRotate = on; $('#spin').setAttribute('aria-pressed', on); }
+controls.addEventListener('start', () => { tween = null; setSpin(false); $$('#tb3d .dk').forEach(b => b.setAttribute('aria-pressed', false)); hideHint(); });
+
+async function show(name) {
+  st.model = name; st.sel = [];
+  $$('#segModel button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === name));
+  try {
+    const e = await loadModel(name);
+    if (st.model !== name) return;
+    meta = e.meta;
+    if (mesh) scene.remove(mesh);
+    mesh = new THREE.Mesh(e.geo, mat);
+    scene.add(mesh);
+    $('#segMap [data-v=painted]').hidden = !e.tex.painted;
+    if (st.view === 'painted' && !e.tex.painted) st.view = 'ref';
+    const m = Math.max(e.size.x, e.size.y, e.size.z);
+    camera.near = m / 300; camera.far = m * 20; camera.updateProjectionMatrix();
+    controls.minDistance = m * .12; controls.maxDistance = m * 5;
+    $('#tb3d [data-view=mouth]').textContent = name === 'skull' ? 'Jaw and teeth' : 'Mouth and chin';
+    $('#trial').textContent = name === 'skull' ? 'Isolate jaw and teeth' : 'Isolate mouth and chin';
+    applyView(); renderChips(); renderKey(); goView('three', true); setRead(null); uvFit();
+    $('#load').style.display = 'none';
+  } catch (err) {
+    $('#loadtxt').textContent = 'Could not load the model (' + err.message + ').';
+  }
+}
+
+/* ---------- reading the map ---------- */
+function readTexel(p, x, y) {
+  const i = (y * p.w + x) * 4, d = p.d, rgb = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+  const hex = '#' + rgb.toString(16).padStart(6, '0'), base = {hex, x, y, v: p.v};
+  const e = cur();
+  let key = e.keyByRgb.get(rgb);
+  if (!key && rgb === 0) return Object.assign(base, {bg: true});
+  if (!key) { // tolerate a 1-step browser colour-management shift
+    let best = null, bd = 1e9;
+    for (const k of meta.key) {
+      const v = rgbOf(k.hex);
+      const dd = Math.max(Math.abs((v >> 16) - d[i]), Math.abs((v >> 8 & 255) - d[i + 1]), Math.abs((v & 255) - d[i + 2]));
+      if (dd < bd) { bd = dd; best = k; }
+    }
+    if (bd <= 2) key = best; else return Object.assign(base, {near: best});
+  }
+  return Object.assign(base, {key});
+}
+function where(info) {
+  return info.x == null ? '' : '<small><span class="mono">texel ' + info.x + ', ' + info.y + '</span> · ' + esc(VNAME[info.v]) + '</small>';
+}
+function setRead(info) {
+  if (!info) {
+    read.innerHTML = '<p class="ph">' + (st.space === 'uv' ? 'Point at the map to read a texel.' : (coarse ? 'Tap' : 'Point at') + ' the model to read its ID map.') + '</p>';
+    uni.hasHov.value = 0; return;
+  }
+  if (info.key) {
+    const k = info.key;
+    read.innerHTML = '<div class="row"><span class="sw" style="background:' + esc(k.hex) + '"></span><div><b>' + esc(k.name) + '</b><small>' +
+      esc(GROUPS[k.group] ? GROUPS[k.group].replace(/s$/, '').replace('Teeth', 'Tooth').toLowerCase() : k.group) + ' · <span class="mono">' + esc(k.hex) + '</span>' +
+      (k.trial ? ' · <span class="tag">trial area</span>' : '') + '</small>' + where(info) + '</div></div>';
+    uni.hov.value.copy(hexVec(k.hex)); uni.hasHov.value = 1;
+  } else if (info.bg) {
+    read.innerHTML = '<div class="row"><span class="sw" style="background:#000"></span><div><b>Background</b><small>Outside the UV islands, never seen on the model.</small>' + where(info) + '</div></div>';
+    uni.hasHov.value = 0;
+  } else {
+    read.innerHTML = '<div class="row"><span class="sw" style="background:' + esc(info.hex) + '"></span><div><b class="warn">Not a key colour</b><small><span class="mono">' +
+      esc(info.hex) + '</span> · a blended edge pixel that names no structure. Nearest key colour: ' + esc(info.near ? info.near.name : '–') + '.</small>' + where(info) + '</div></div>';
+    uni.hasHov.value = 0;
+  }
+}
+function pickKey(k, add) {
+  if (add) st.sel = st.sel.some(s => s.id === k.id) ? st.sel.filter(s => s.id !== k.id) : st.sel.concat(k).slice(-MAXSEL);
+  else st.sel = (st.sel.length === 1 && st.sel[0].id === k.id) ? [] : [k];
+  applySel();
+}
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let dirty = false, down = null, inside = false, frameNo = 0;
+function lookup() {
+  if (!mesh) return null;
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObject(mesh, false)[0];
+  if (!hit || !hit.uv) return null;
+  const p = px(st.view === 'cmp' ? ((ndc.x + 1) / 2 < st.split ? 'rough' : right()) : mainV());
+  return readTexel(p, Math.min(p.w - 1, Math.max(0, Math.floor(hit.uv.x * p.w))), Math.min(p.h - 1, Math.max(0, Math.floor((1 - hit.uv.y) * p.h))));
+}
+function setNdc(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+}
+const cv = renderer.domElement;
+cv.addEventListener('pointermove', ev => { inside = true; setNdc(ev); dirty = true; });
+cv.addEventListener('pointerleave', () => { inside = false; setRead(null); });
+cv.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; });
+cv.addEventListener('pointerup', ev => {
+  const moved = !down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5;
+  down = null;
+  if (moved) return;
+  setNdc(ev);
+  const info = lookup();
+  setRead(info);
+  if (info && info.key) pickKey(info.key, ev.ctrlKey || ev.metaKey || ev.shiftKey);
+});
+
+/* ---------- compare divider ---------- */
+const handle = $('#handle');
+function placeSplit() {
+  $('#split').style.left = (st.split * 100) + '%';
+  uni.splitX.value = st.split * renderer.domElement.width;
+  handle.setAttribute('aria-valuenow', Math.round(st.split * 100));
+  uvDirty = true;
+}
+function moveSplit(clientX) { const r = stage.getBoundingClientRect(); st.split = Math.min(.98, Math.max(.02, (clientX - r.left) / r.width)); placeSplit(); dirty = true; }
+handle.addEventListener('pointerdown', ev => { ev.stopPropagation(); handle.setPointerCapture(ev.pointerId); handle.dataset.drag = '1'; });
+handle.addEventListener('pointermove', ev => { if (handle.dataset.drag) moveSplit(ev.clientX); });
+handle.addEventListener('pointerup', () => { delete handle.dataset.drag; });
+handle.addEventListener('keydown', ev => {
+  const d = {ArrowLeft: -.03, ArrowRight: .03, Home: -1, End: 1}[ev.key]; if (d == null) return;
+  ev.preventDefault(); st.split = Math.min(.98, Math.max(.02, st.split + d)); placeSplit();
+});
+
+/* ---------- flat UV map view ---------- */
+const uvc = $('#uv'), ux = uvc.getContext('2d');
+const uvs = {k: 1, x: 0, y: 0, fit: 1};
+let uvDirty = true;
+function uvFit() {
+  const w = stage.clientWidth, h = stage.clientHeight, n = cur() ? cur().meta.map_size : 2048;
+  uvs.fit = uvs.k = Math.min(w, h - 100) / n; uvs.x = (w - n * uvs.k) / 2; uvs.y = (h - n * uvs.k) / 2 + 8;
+  zoomLabel(); uvDirty = true;
+}
+function zoomAt(mx, my, k) {
+  k = Math.min(48, Math.max(uvs.fit * .6, k));
+  uvs.x = mx - (mx - uvs.x) * k / uvs.k; uvs.y = my - (my - uvs.y) * k / uvs.k; uvs.k = k;
+  zoomLabel(); uvDirty = true;
+}
+function zoomLabel() { $('#zLab').textContent = uvs.k >= 1 ? '1 texel = ' + uvs.k.toFixed(uvs.k < 10 ? 1 : 0) + ' px' : Math.round(uvs.k * 100) + ' %'; }
+function dimmed(v) {
+  const e = cur(), key = v + '|' + st.sel.map(k => k.id).join();
+  if (e.dim[v] && e.dim[v].key === key) return e.dim[v].c;
+  const p = px(v), keep = new Set(st.sel.map(k => rgbOf(k.hex)));
+  const c = document.createElement('canvas'); c.width = p.w; c.height = p.h;
+  const cx = c.getContext('2d'), id = cx.createImageData(p.w, p.h), s = p.d, o = id.data;
+  for (let i = 0; i < s.length; i += 4) {
+    const rgb = (s[i] << 16) | (s[i + 1] << 8) | s[i + 2];
+    if (rgb === 0 || keep.has(rgb)) { o[i] = s[i]; o[i + 1] = s[i + 1]; o[i + 2] = s[i + 2]; }
+    else { o[i] = 96 + s[i] * .12; o[i + 1] = 96 + s[i + 1] * .12; o[i + 2] = 96 + s[i + 2] * .12; }
+    o[i + 3] = 255;
+  }
+  cx.putImageData(id, 0, 0);
+  e.dim[v] = {key, c};
+  return c;
+}
+function drawUV() {
+  const e = cur(); if (!e) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = stage.clientWidth, h = stage.clientHeight;
+  if (uvc.width !== Math.round(w * dpr) || uvc.height !== Math.round(h * dpr)) { uvc.width = Math.round(w * dpr); uvc.height = Math.round(h * dpr); }
+  ux.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ux.fillStyle = '#22252b'; ux.fillRect(0, 0, w, h);
+  const n = e.meta.map_size, S = n * uvs.k;
+  ux.imageSmoothingEnabled = uvs.k < 1;
+  const src = v => st.view === 'clay' ? e.img.ao : st.sel.length ? dimmed(v) : e.img[v];
+  if (st.view === 'cmp') {
+    const sx = st.split * w;
+    ux.save(); ux.beginPath(); ux.rect(0, 0, sx, h); ux.clip(); ux.drawImage(src('rough'), uvs.x, uvs.y, S, S); ux.restore();
+    ux.save(); ux.beginPath(); ux.rect(sx, 0, w - sx, h); ux.clip(); ux.drawImage(src(right()), uvs.x, uvs.y, S, S); ux.restore();
+  } else ux.drawImage(src(mainV()), uvs.x, uvs.y, S, S);
+  if (uvs.k >= 10) { // texel grid at close range
+    ux.strokeStyle = 'rgba(0,0,0,.28)'; ux.lineWidth = 1; ux.beginPath();
+    const x0 = Math.max(0, Math.floor(-uvs.x / uvs.k)), x1 = Math.min(n, Math.ceil((w - uvs.x) / uvs.k));
+    const y0 = Math.max(0, Math.floor(-uvs.y / uvs.k)), y1 = Math.min(n, Math.ceil((h - uvs.y) / uvs.k));
+    for (let i = x0; i <= x1; i++) { const X = Math.round(uvs.x + i * uvs.k) + .5; ux.moveTo(X, Math.max(0, uvs.y + y0 * uvs.k)); ux.lineTo(X, Math.min(h, uvs.y + y1 * uvs.k)); }
+    for (let j = y0; j <= y1; j++) { const Y = Math.round(uvs.y + j * uvs.k) + .5; ux.moveTo(Math.max(0, uvs.x + x0 * uvs.k), Y); ux.lineTo(Math.min(w, uvs.x + x1 * uvs.k), Y); }
+    ux.stroke();
+  }
+  ux.strokeStyle = 'rgba(255,255,255,.22)'; ux.strokeRect(uvs.x - .5, uvs.y - .5, S + 1, S + 1);
+}
+function uvRead(mx, my) {
+  const e = cur(); if (!e) return null;
+  const tx = Math.floor((mx - uvs.x) / uvs.k), ty = Math.floor((my - uvs.y) / uvs.k), n = e.meta.map_size;
+  if (tx < 0 || ty < 0 || tx >= n || ty >= n) return null;
+  const v = st.view === 'cmp' ? (mx < st.split * stage.clientWidth ? 'rough' : right()) : mainV();
+  return readTexel(px(v), tx, ty);
+}
+const pts = new Map(); let pinch = null, uvDown = null;
+const local = ev => { const r = uvc.getBoundingClientRect(); return {x: ev.clientX - r.left, y: ev.clientY - r.top}; };
+uvc.addEventListener('pointerdown', ev => {
+  uvc.setPointerCapture(ev.pointerId); const p = local(ev); pts.set(ev.pointerId, p); hideHint();
+  if (pts.size === 1) { uvDown = {x: p.x, y: p.y, ox: uvs.x, oy: uvs.y, moved: false}; uvc.classList.add('grab'); }
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1, k: uvs.k, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, ox: uvs.x, oy: uvs.y}; uvDown = null; }
+});
+uvc.addEventListener('pointermove', ev => {
+  const p = local(ev);
+  if (pts.has(ev.pointerId)) pts.set(ev.pointerId, p);
+  if (pinch && pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    const k = Math.min(48, Math.max(uvs.fit * .6, pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+    uvs.k = k; uvs.x = pinch.mx - (pinch.mx - pinch.ox) * k / pinch.k; uvs.y = pinch.my - (pinch.my - pinch.oy) * k / pinch.k;
+    zoomLabel(); uvDirty = true; return;
+  }
+  if (uvDown) {
+    const dx = p.x - uvDown.x, dy = p.y - uvDown.y;
+    if (Math.hypot(dx, dy) > 5) uvDown.moved = true;
+    if (uvDown.moved) { uvs.x = uvDown.ox + dx; uvs.y = uvDown.oy + dy; uvDirty = true; }
+  }
+  setRead(uvRead(p.x, p.y));
+});
+function uvEnd(ev) {
+  pts.delete(ev.pointerId); uvc.classList.remove('grab');
+  if (uvDown && !uvDown.moved && ev.type === 'pointerup') { const p = local(ev), info = uvRead(p.x, p.y); setRead(info); if (info && info.key) pickKey(info.key, ev.ctrlKey || ev.metaKey || ev.shiftKey); }
+  uvDown = null; if (pts.size < 2) pinch = null;
+}
+uvc.addEventListener('pointerup', uvEnd); uvc.addEventListener('pointercancel', uvEnd);
+uvc.addEventListener('pointerleave', () => { if (!pts.size) setRead(null); });
+uvc.addEventListener('wheel', ev => { ev.preventDefault(); const p = local(ev); zoomAt(p.x, p.y, uvs.k * Math.exp(-ev.deltaY * .0015)); }, {passive: false});
+uvc.addEventListener('dblclick', uvFit);
+$('#zIn').addEventListener('click', () => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, uvs.k * 1.6));
+$('#zOut').addEventListener('click', () => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, uvs.k / 1.6));
+$('#zFit').addEventListener('click', uvFit);
+$('#zPix').addEventListener('click', () => { // jump to a border in the trial area at 16 px per texel
+  const e = cur(); if (!e) return;
+  const p = px('ref'), trial = new Set(meta.key.filter(k => k.trial).map(k => rgbOf(k.hex)));
+  let tx = p.w / 2, ty = p.h / 2;
+  outer: for (let y = Math.floor(p.h * .3); y < p.h; y += 7) for (let x = 0; x < p.w - 1; x += 3) {
+    const i = (y * p.w + x) * 4, a = (p.d[i] << 16) | (p.d[i + 1] << 8) | p.d[i + 2], b = (p.d[i + 4] << 16) | (p.d[i + 5] << 8) | p.d[i + 6];
+    if (a !== b && trial.has(a) && trial.has(b)) { tx = x; ty = y; break outer; }
+  }
+  const k = 16; uvs.k = k; uvs.x = stage.clientWidth / 2 - (tx + .5) * k; uvs.y = stage.clientHeight / 2 - (ty + .5) * k;
+  if (st.view !== 'cmp') { st.view = 'cmp'; applyView(); }
+  zoomLabel(); uvDirty = true;
+});
+
+/* ---------- hint, space, fullscreen ---------- */
+const hint = $('#hint');
+function setHint() {
+  hint.classList.remove('gone');
+  hint.textContent = st.space === 'uv'
+    ? (coarse ? 'Drag to pan · pinch to zoom · tap a colour to isolate it' : 'Drag to pan · scroll to zoom · click a colour to isolate it · double-click to fit')
+    : (coarse ? 'Drag to turn · pinch to zoom · tap a structure to isolate it' : 'Drag to turn · scroll to zoom · click a structure to isolate it · Ctrl-click for several');
+}
+function hideHint() { hint.classList.add('gone'); }
+setTimeout(hideHint, 9000);
+function setSpace(s) {
+  st.space = s;
+  $$('.tl .dk').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s));
+  uvc.hidden = s !== 'uv'; cv.style.visibility = s === 'uv' ? 'hidden' : '';
+  $('#tb3d').hidden = s === 'uv'; $('#tbuv').hidden = s !== 'uv'; $('#spin').hidden = s === 'uv';
+  if (s === 'uv') setSpin(false);
+  setHint(); setRead(null); uvDirty = true; dirty = true;
+}
+$('.tl').addEventListener('click', ev => { const b = ev.target.closest('[data-s]'); if (b) setSpace(b.dataset.s); });
+$('#spin').addEventListener('click', () => setSpin(!controls.autoRotate));
+if (document.fullscreenEnabled) {
+  $('#fs').addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen().catch(() => {}); });
+  document.addEventListener('fullscreenchange', () => $('#fs').setAttribute('aria-pressed', !!document.fullscreenElement));
+} else $('#fs').hidden = true;
+
+/* ---------- panel events ---------- */
+$('#segModel').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b && b.dataset.m !== st.model) show(b.dataset.m); });
+$('#segMap').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { st.view = b.dataset.v; applyView(); } });
+$('#tb3d').addEventListener('click', ev => { const b = ev.target.closest('[data-view]'); if (b) { setSpin(false); goView(b.dataset.view); hideHint(); } });
+$('#trial').addEventListener('click', () => { if (!meta) return; st.sel = meta.key.filter(k => k.trial); applySel(); });
+$('#clear').addEventListener('click', () => { st.sel = []; applySel(); });
+$('#filter').addEventListener('input', renderKey);
+$('#chips').addEventListener('click', ev => { const b = ev.target.closest('.chip'); if (!b) return; st.group = b.dataset.g; $$('#chips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderKey(); });
+$('#key').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b || !meta) return;
+  const k = meta.key.find(x => x.id === b.dataset.id);
+  pickKey(k, ev.ctrlKey || ev.metaKey || ev.shiftKey); setRead({key: k, hex: k.hex});
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && st.sel.length && !document.fullscreenElement) { st.sel = []; applySel(); } });
+let toastT = 0;
+function toast(t) { $('#toast').textContent = t; clearTimeout(toastT); toastT = setTimeout(() => $('#toast').textContent = '', 2200); }
+$('#copy').addEventListener('click', async () => {
+  if (!meta) return;
+  const q = s => /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  const csv = 'id,name,group,hex,trial_area\n' + meta.key.map(k => [k.id, q(k.name), k.group, k.hex, k.trial ? 'yes' : 'no'].join(',')).join('\n') + '\n';
+  try { await navigator.clipboard.writeText(csv); toast('Copied'); }
+  catch (e) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+    a.download = st.model + '_key.csv'; document.body.append(a); a.click(); a.remove(); toast('Saved as CSV');
+  }
+});
+$('#see3d').addEventListener('click', async () => {
+  $('#viewer').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  setSpace('3d'); setSpin(false);
+  if (st.model !== 'ecorche_head') await show('ecorche_head');
+  st.view = 'cmp'; applyView(); goView('mouth');
+});
+
+/* ---------- size, visibility, loop ---------- */
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+  placeSplit(); uvDirty = true;
+}
+new ResizeObserver(resize).observe(stage); resize();
+let visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!visible) return;
+  if (st.space === 'uv') { if (uvDirty) { uvDirty = false; drawUV(); } return; }
+  if (tween) stepTween(now);
+  controls.update();
+  frameNo++;
+  if (dirty || (inside && (controls.autoRotate || tween) && frameNo % 4 === 0)) {
+    dirty = false;
+    if (inside) { const info = lookup(); if (info) setRead(info); else if (!down) setRead(null); }
+  }
+  renderer.render(scene, camera);
+}
+setHint(); setRead(null);
+setSpin(!reduce);
+requestAnimationFrame(loop);
+show('ecorche_head');
+}
+}
+</script>
+</body>
+</html>

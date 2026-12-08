@@ -1,0 +1,20 @@
+GIMP Palette
+Name: skull
+Columns: 8
+#
+  0 240   0	Frontal bone
+  0   0 240	Parietal bone
+240   0   0	Occipital bone
+  0 240 240	Temporal bone
+240 160 240	Sphenoid bone
+240 200  40	Ethmoid bone
+ 40 120  40	Lacrimal bone
+ 80   0 120	Nasal bone
+240   0 120	Maxilla
+240  40 240	Palatine bone
+200 120  80	Zygomatic bone
+ 40 120 160	Vomer
+  0 120 240	Inferior nasal concha
+200 240 160	Mandible
+120   0  40	Upper teeth
+  0 240 160	Lower teeth

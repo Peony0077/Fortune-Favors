@@ -1,0 +1,115 @@
+{
+ "model": "skull",
+ "map": "deliverables/skull/skull_idmap_reference.png",
+ "resolution": 2048,
+ "palette": {
+  "off_key_texels": 0,
+  "off_key_pct": 0.0,
+  "off_key_in_padding": 0
+ },
+ "coverage": {
+  "unpainted_texels": 0,
+  "unpainted_pct": 0.0
+ },
+ "padding": {
+  "band_px": 4,
+  "padded_pct": 100.0
+ },
+ "speckles": {
+  "isolated_texels": 25
+ },
+ "seams": {
+  "samples": 31392,
+  "disagree": 730,
+  "seam_errors": 730,
+  "seam_error_pct": 2.3254332313965342,
+  "note": "no reference: every disagreement counted (borders that lie on a seam included)",
+  "worst_pairs": [
+   [
+    [
+     "sphenoid_bone",
+     "temporal_bone"
+    ],
+    111
+   ],
+   [
+    [
+     "frontal_bone",
+     "sphenoid_bone"
+    ],
+    109
+   ],
+   [
+    [
+     "occipital_bone",
+     "temporal_bone"
+    ],
+    56
+   ],
+   [
+    [
+     "frontal_bone",
+     "parietal_bone"
+    ],
+    43
+   ],
+   [
+    [
+     "lower_teeth",
+     "upper_teeth"
+    ],
+    32
+   ],
+   [
+    [
+     "inferior_concha",
+     "maxilla"
+    ],
+    30
+   ]
+  ]
+ },
+ "symmetry": {
+  "agreement_pct": 99.98653573963368,
+  "strict_agreement_pct": 99.6122011767249,
+  "note": "agreement_pct allows 1 texel of tolerance (sub-texel sampling); strict compares single texels",
+  "exact_mirror_pairs_pct": 99.98419522063472,
+  "least_symmetric": [
+   [
+    "inferior_concha",
+    1.9
+   ],
+   [
+    "maxilla",
+    0.2
+   ],
+   [
+    "occipital_bone",
+    0.0
+   ],
+   [
+    "upper_teeth",
+    0.0
+   ],
+   [
+    "lower_teeth",
+    0.0
+   ],
+   [
+    "nasal_bone",
+    0.0
+   ],
+   [
+    "mandible",
+    0.0
+   ],
+   [
+    "vomer",
+    0.0
+   ]
+  ]
+ },
+ "uv_overlap": {
+  "overlapping_texels": 5
+ }
+}

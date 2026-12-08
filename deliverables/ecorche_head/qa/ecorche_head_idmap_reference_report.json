@@ -1,0 +1,115 @@
+{
+ "model": "ecorche_head",
+ "map": "deliverables/ecorche_head/ecorche_head_idmap_reference.png",
+ "resolution": 2048,
+ "palette": {
+  "off_key_texels": 0,
+  "off_key_pct": 0.0,
+  "off_key_in_padding": 0
+ },
+ "coverage": {
+  "unpainted_texels": 0,
+  "unpainted_pct": 0.0
+ },
+ "padding": {
+  "band_px": 4,
+  "padded_pct": 100.0
+ },
+ "speckles": {
+  "isolated_texels": 7
+ },
+ "seams": {
+  "samples": 41524,
+  "disagree": 2089,
+  "seam_errors": 2089,
+  "seam_error_pct": 5.030825546671804,
+  "note": "no reference: every disagreement counted (borders that lie on a seam included)",
+  "worst_pairs": [
+   [
+    [
+     "neck_cut",
+     "trapezius"
+    ],
+    351
+   ],
+   [
+    [
+     "neck_cut",
+     "scm"
+    ],
+    116
+   ],
+   [
+    [
+     "frontal_bone",
+     "sphenoid_bone"
+    ],
+    108
+   ],
+   [
+    [
+     "levator_scapulae",
+     "neck_cut"
+    ],
+    61
+   ],
+   [
+    [
+     "neck_cut",
+     "splenius_capitis"
+    ],
+    56
+   ],
+   [
+    [
+     "sphenoid_bone",
+     "temporal_bone"
+    ],
+    49
+   ]
+  ]
+ },
+ "symmetry": {
+  "agreement_pct": 99.98487973835987,
+  "strict_agreement_pct": 99.0945276655672,
+  "note": "agreement_pct allows 1 texel of tolerance (sub-texel sampling); strict compares single texels",
+  "exact_mirror_pairs_pct": 99.8522979037664,
+  "least_symmetric": [
+   [
+    "hyoid",
+    1.6
+   ],
+   [
+    "mylohyoid",
+    0.7
+   ],
+   [
+    "neck_cut",
+    0.3
+   ],
+   [
+    "occipital_bone",
+    0.1
+   ],
+   [
+    "trapezius",
+    0.1
+   ],
+   [
+    "galea",
+    0.0
+   ],
+   [
+    "cervical_vertebrae",
+    0.0
+   ],
+   [
+    "septal_cartilage",
+    0.0
+   ]
+  ]
+ },
+ "uv_overlap": {
+  "overlapping_texels": 1
+ }
+}

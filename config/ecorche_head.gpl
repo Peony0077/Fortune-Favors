@@ -1,0 +1,66 @@
+GIMP Palette
+Name: ecorche_head
+Columns: 8
+#
+  0   0 240	Frontalis
+  0 240   0	Occipitalis
+240   0   0	Epicranial aponeurosis (galea)
+240   0 160	Procerus
+240 200  40	Corrugator supercilii
+  0 120 240	Orbicularis oculi – orbital part
+  0 240 200	Orbicularis oculi – palpebral part
+ 40 120   0	Nasalis
+120   0  40	Depressor septi nasi
+120  80   0	Levator labii superioris alaeque nasi
+ 80   0 120	Levator labii superioris
+240 160 240	Zygomaticus minor
+  0 200 240	Zygomaticus major
+160 240 120	Levator anguli oris
+200  40 240	Risorius
+240 120  80	Buccinator
+240 200 160	Orbicularis oris
+200 240   0	Depressor anguli oris
+240   0  80	Depressor labii inferioris
+  0  80 120	Mentalis
+ 40 120  80	Masseter
+ 80  80 240	Temporalis
+200 120 120	Sternocleidomastoid
+160  40 120	Trapezius
+160 160  80	Splenius capitis
+160   0   0	Levator scapulae
+ 40 160 240	Scalenus anterior
+200 120   0	Scalenus medius
+120  80 160	Scalenus posterior
+  0 240 120	Omohyoid
+200  80 200	Sternohyoid
+160 240 240	Sternothyroid
+240 240 120	Thyrohyoid
+  0   0 160	Digastric
+  0 160 160	Mylohyoid
+  0  40 120	Stylohyoid
+240 160 120	Longissimus capitis
+ 80  80 200	Splenius cervicis
+120 160  40	Semispinalis & multifidus cervicis
+  0 160  40	Longus capitis & longus colli
+240 200 120	Pharyngeal constrictors
+160   0  80	Cervical vertebrae (C1–C6)
+120 200 160	Thyroid cartilage
+160 120 240	Cricoid cartilage
+ 80 200  40	Hyoid bone
+160 160   0	Major alar cartilage
+ 80 200 120	Lateral nasal cartilage
+160 200 240	Septal cartilage
+160 160 240	Eyeball
+120  40   0	Frontal bone
+200 240 160	Parietal bone
+160 120  80	Occipital bone
+240 120 160	Temporal bone
+240   0 120	Sphenoid bone
+  0 240 240	Zygomatic bone
+120   0 200	Maxilla
+200  80   0	Nasal bone
+160 200  40	Lacrimal bone
+200  80  80	Mandible
+120  40  80	Upper teeth
+240   0 200	Lower teeth
+128 128 128	Neck cut surface

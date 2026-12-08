@@ -1,0 +1,63 @@
+id,name,group,hex,r,g,b
+frontalis,Frontalis,muscle,#0000f0,0,0,240
+occipitalis,Occipitalis,muscle,#00f000,0,240,0
+galea,Epicranial aponeurosis (galea),aponeurosis,#f00000,240,0,0
+procerus,Procerus,muscle,#f000a0,240,0,160
+corrugator,Corrugator supercilii,muscle,#f0c828,240,200,40
+orb_oculi_orbital,Orbicularis oculi – orbital part,muscle,#0078f0,0,120,240
+orb_oculi_palpebral,Orbicularis oculi – palpebral part,muscle,#00f0c8,0,240,200
+nasalis,Nasalis,muscle,#287800,40,120,0
+depressor_septi,Depressor septi nasi,muscle,#780028,120,0,40
+llsan,Levator labii superioris alaeque nasi,muscle,#785000,120,80,0
+lls,Levator labii superioris,muscle,#500078,80,0,120
+zyg_minor,Zygomaticus minor,muscle,#f0a0f0,240,160,240
+zyg_major,Zygomaticus major,muscle,#00c8f0,0,200,240
+lao,Levator anguli oris,muscle,#a0f078,160,240,120
+risorius,Risorius,muscle,#c828f0,200,40,240
+buccinator,Buccinator,muscle,#f07850,240,120,80
+orb_oris,Orbicularis oris,muscle,#f0c8a0,240,200,160
+dao,Depressor anguli oris,muscle,#c8f000,200,240,0
+dli,Depressor labii inferioris,muscle,#f00050,240,0,80
+mentalis,Mentalis,muscle,#005078,0,80,120
+masseter,Masseter,muscle,#287850,40,120,80
+temporalis,Temporalis,muscle,#5050f0,80,80,240
+scm,Sternocleidomastoid,muscle,#c87878,200,120,120
+trapezius,Trapezius,muscle,#a02878,160,40,120
+splenius_capitis,Splenius capitis,muscle,#a0a050,160,160,80
+levator_scapulae,Levator scapulae,muscle,#a00000,160,0,0
+scalenus_anterior,Scalenus anterior,muscle,#28a0f0,40,160,240
+scalenus_medius,Scalenus medius,muscle,#c87800,200,120,0
+scalenus_posterior,Scalenus posterior,muscle,#7850a0,120,80,160
+omohyoid,Omohyoid,muscle,#00f078,0,240,120
+sternohyoid,Sternohyoid,muscle,#c850c8,200,80,200
+sternothyroid,Sternothyroid,muscle,#a0f0f0,160,240,240
+thyrohyoid,Thyrohyoid,muscle,#f0f078,240,240,120
+digastric,Digastric,muscle,#0000a0,0,0,160
+mylohyoid,Mylohyoid,muscle,#00a0a0,0,160,160
+stylohyoid,Stylohyoid,muscle,#002878,0,40,120
+longissimus_capitis,Longissimus capitis,muscle,#f0a078,240,160,120
+splenius_cervicis,Splenius cervicis,muscle,#5050c8,80,80,200
+deep_neck_extensors,Semispinalis & multifidus cervicis,muscle,#78a028,120,160,40
+prevertebral,Longus capitis & longus colli,muscle,#00a028,0,160,40
+pharyngeal_constrictors,Pharyngeal constrictors,muscle,#f0c878,240,200,120
+cervical_vertebrae,Cervical vertebrae (C1–C6),bone,#a00050,160,0,80
+thyroid_cartilage,Thyroid cartilage,cartilage,#78c8a0,120,200,160
+cricoid_cartilage,Cricoid cartilage,cartilage,#a078f0,160,120,240
+hyoid,Hyoid bone,bone,#50c828,80,200,40
+alar_cartilage,Major alar cartilage,cartilage,#a0a000,160,160,0
+lateral_nasal_cartilage,Lateral nasal cartilage,cartilage,#50c878,80,200,120
+septal_cartilage,Septal cartilage,cartilage,#a0c8f0,160,200,240
+eyeball,Eyeball,other,#a0a0f0,160,160,240
+frontal_bone,Frontal bone,bone,#782800,120,40,0
+parietal_bone,Parietal bone,bone,#c8f0a0,200,240,160
+occipital_bone,Occipital bone,bone,#a07850,160,120,80
+temporal_bone,Temporal bone,bone,#f078a0,240,120,160
+sphenoid_bone,Sphenoid bone,bone,#f00078,240,0,120
+zygomatic_bone,Zygomatic bone,bone,#00f0f0,0,240,240
+maxilla,Maxilla,bone,#7800c8,120,0,200
+nasal_bone,Nasal bone,bone,#c85000,200,80,0
+lacrimal_bone,Lacrimal bone,bone,#a0c828,160,200,40
+mandible,Mandible,bone,#c85050,200,80,80
+upper_teeth,Upper teeth,tooth,#782850,120,40,80
+lower_teeth,Lower teeth,tooth,#f000c8,240,0,200
+neck_cut,Neck cut surface,other,#808080,128,128,128

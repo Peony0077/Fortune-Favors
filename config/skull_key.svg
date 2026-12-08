@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="258" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="10" y="24" font-size="16" font-weight="bold">Colour key – Skull (individual bones)</text>
+<rect x="10" y="40" width="44" height="20" fill="#00f000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="55">#00f000  Frontal bone</text>
+<rect x="10" y="66" width="44" height="20" fill="#0000f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="81">#0000f0  Parietal bone</text>
+<rect x="10" y="92" width="44" height="20" fill="#f00000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="107">#f00000  Occipital bone</text>
+<rect x="10" y="118" width="44" height="20" fill="#00f0f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="133">#00f0f0  Temporal bone</text>
+<rect x="10" y="144" width="44" height="20" fill="#f0a0f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="159">#f0a0f0  Sphenoid bone</text>
+<rect x="10" y="170" width="44" height="20" fill="#f0c828" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="185">#f0c828  Ethmoid bone</text>
+<rect x="10" y="196" width="44" height="20" fill="#287828" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="211">#287828  Lacrimal bone</text>
+<rect x="10" y="222" width="44" height="20" fill="#500078" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="237">#500078  Nasal bone</text>
+<rect x="370" y="40" width="44" height="20" fill="#f00078" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="55">#f00078  Maxilla</text>
+<rect x="370" y="66" width="44" height="20" fill="#f028f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="81">#f028f0  Palatine bone</text>
+<rect x="370" y="92" width="44" height="20" fill="#c87850" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="107">#c87850  Zygomatic bone</text>
+<rect x="370" y="118" width="44" height="20" fill="#2878a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="133">#2878a0  Vomer</text>
+<rect x="370" y="144" width="44" height="20" fill="#0078f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="159">#0078f0  Inferior nasal concha</text>
+<rect x="370" y="170" width="44" height="20" fill="#c8f0a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="185">#c8f0a0  Mandible</text>
+<rect x="370" y="196" width="44" height="20" fill="#780028" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="211">#780028  Upper teeth</text>
+<rect x="370" y="222" width="44" height="20" fill="#00f0a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="237">#00f0a0  Lower teeth</text>
+</svg>

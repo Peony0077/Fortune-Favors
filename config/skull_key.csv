@@ -1,0 +1,17 @@
+id,name,group,hex,r,g,b
+frontal_bone,Frontal bone,bone,#00f000,0,240,0
+parietal_bone,Parietal bone,bone,#0000f0,0,0,240
+occipital_bone,Occipital bone,bone,#f00000,240,0,0
+temporal_bone,Temporal bone,bone,#00f0f0,0,240,240
+sphenoid_bone,Sphenoid bone,bone,#f0a0f0,240,160,240
+ethmoid_bone,Ethmoid bone,bone,#f0c828,240,200,40
+lacrimal_bone,Lacrimal bone,bone,#287828,40,120,40
+nasal_bone,Nasal bone,bone,#500078,80,0,120
+maxilla,Maxilla,bone,#f00078,240,0,120
+palatine_bone,Palatine bone,bone,#f028f0,240,40,240
+zygomatic_bone,Zygomatic bone,bone,#c87850,200,120,80
+vomer,Vomer,bone,#2878a0,40,120,160
+inferior_concha,Inferior nasal concha,bone,#0078f0,0,120,240
+mandible,Mandible,bone,#c8f0a0,200,240,160
+upper_teeth,Upper teeth,tooth,#780028,120,0,40
+lower_teeth,Lower teeth,tooth,#00f0a0,0,240,160

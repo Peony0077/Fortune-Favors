@@ -1,0 +1,465 @@
+{
+ "model": "ecorche_head",
+ "title": "Écorché head (muscles + exposed bone)",
+ "verts": 64480,
+ "tris": 106488,
+ "map_size": 2048,
+ "bytes": 3341216,
+ "key": [
+  {
+   "id": "frontalis",
+   "name": "Frontalis",
+   "group": "muscle",
+   "hex": "#0000f0",
+   "trial": false
+  },
+  {
+   "id": "occipitalis",
+   "name": "Occipitalis",
+   "group": "muscle",
+   "hex": "#00f000",
+   "trial": false
+  },
+  {
+   "id": "galea",
+   "name": "Epicranial aponeurosis (galea)",
+   "group": "aponeurosis",
+   "hex": "#f00000",
+   "trial": false
+  },
+  {
+   "id": "procerus",
+   "name": "Procerus",
+   "group": "muscle",
+   "hex": "#f000a0",
+   "trial": false
+  },
+  {
+   "id": "corrugator",
+   "name": "Corrugator supercilii",
+   "group": "muscle",
+   "hex": "#f0c828",
+   "trial": false
+  },
+  {
+   "id": "orb_oculi_orbital",
+   "name": "Orbicularis oculi – orbital part",
+   "group": "muscle",
+   "hex": "#0078f0",
+   "trial": false
+  },
+  {
+   "id": "orb_oculi_palpebral",
+   "name": "Orbicularis oculi – palpebral part",
+   "group": "muscle",
+   "hex": "#00f0c8",
+   "trial": false
+  },
+  {
+   "id": "nasalis",
+   "name": "Nasalis",
+   "group": "muscle",
+   "hex": "#287800",
+   "trial": false
+  },
+  {
+   "id": "depressor_septi",
+   "name": "Depressor septi nasi",
+   "group": "muscle",
+   "hex": "#780028",
+   "trial": true
+  },
+  {
+   "id": "llsan",
+   "name": "Levator labii superioris alaeque nasi",
+   "group": "muscle",
+   "hex": "#785000",
+   "trial": true
+  },
+  {
+   "id": "lls",
+   "name": "Levator labii superioris",
+   "group": "muscle",
+   "hex": "#500078",
+   "trial": true
+  },
+  {
+   "id": "zyg_minor",
+   "name": "Zygomaticus minor",
+   "group": "muscle",
+   "hex": "#f0a0f0",
+   "trial": true
+  },
+  {
+   "id": "zyg_major",
+   "name": "Zygomaticus major",
+   "group": "muscle",
+   "hex": "#00c8f0",
+   "trial": true
+  },
+  {
+   "id": "lao",
+   "name": "Levator anguli oris",
+   "group": "muscle",
+   "hex": "#a0f078",
+   "trial": true
+  },
+  {
+   "id": "risorius",
+   "name": "Risorius",
+   "group": "muscle",
+   "hex": "#c828f0",
+   "trial": true
+  },
+  {
+   "id": "buccinator",
+   "name": "Buccinator",
+   "group": "muscle",
+   "hex": "#f07850",
+   "trial": true
+  },
+  {
+   "id": "orb_oris",
+   "name": "Orbicularis oris",
+   "group": "muscle",
+   "hex": "#f0c8a0",
+   "trial": true
+  },
+  {
+   "id": "dao",
+   "name": "Depressor anguli oris",
+   "group": "muscle",
+   "hex": "#c8f000",
+   "trial": true
+  },
+  {
+   "id": "dli",
+   "name": "Depressor labii inferioris",
+   "group": "muscle",
+   "hex": "#f00050",
+   "trial": true
+  },
+  {
+   "id": "mentalis",
+   "name": "Mentalis",
+   "group": "muscle",
+   "hex": "#005078",
+   "trial": true
+  },
+  {
+   "id": "masseter",
+   "name": "Masseter",
+   "group": "muscle",
+   "hex": "#287850",
+   "trial": true
+  },
+  {
+   "id": "temporalis",
+   "name": "Temporalis",
+   "group": "muscle",
+   "hex": "#5050f0",
+   "trial": false
+  },
+  {
+   "id": "scm",
+   "name": "Sternocleidomastoid",
+   "group": "muscle",
+   "hex": "#c87878",
+   "trial": false
+  },
+  {
+   "id": "trapezius",
+   "name": "Trapezius",
+   "group": "muscle",
+   "hex": "#a02878",
+   "trial": false
+  },
+  {
+   "id": "splenius_capitis",
+   "name": "Splenius capitis",
+   "group": "muscle",
+   "hex": "#a0a050",
+   "trial": false
+  },
+  {
+   "id": "levator_scapulae",
+   "name": "Levator scapulae",
+   "group": "muscle",
+   "hex": "#a00000",
+   "trial": false
+  },
+  {
+   "id": "scalenus_anterior",
+   "name": "Scalenus anterior",
+   "group": "muscle",
+   "hex": "#28a0f0",
+   "trial": false
+  },
+  {
+   "id": "scalenus_medius",
+   "name": "Scalenus medius",
+   "group": "muscle",
+   "hex": "#c87800",
+   "trial": false
+  },
+  {
+   "id": "scalenus_posterior",
+   "name": "Scalenus posterior",
+   "group": "muscle",
+   "hex": "#7850a0",
+   "trial": false
+  },
+  {
+   "id": "omohyoid",
+   "name": "Omohyoid",
+   "group": "muscle",
+   "hex": "#00f078",
+   "trial": false
+  },
+  {
+   "id": "sternohyoid",
+   "name": "Sternohyoid",
+   "group": "muscle",
+   "hex": "#c850c8",
+   "trial": false
+  },
+  {
+   "id": "sternothyroid",
+   "name": "Sternothyroid",
+   "group": "muscle",
+   "hex": "#a0f0f0",
+   "trial": false
+  },
+  {
+   "id": "thyrohyoid",
+   "name": "Thyrohyoid",
+   "group": "muscle",
+   "hex": "#f0f078",
+   "trial": false
+  },
+  {
+   "id": "digastric",
+   "name": "Digastric",
+   "group": "muscle",
+   "hex": "#0000a0",
+   "trial": true
+  },
+  {
+   "id": "mylohyoid",
+   "name": "Mylohyoid",
+   "group": "muscle",
+   "hex": "#00a0a0",
+   "trial": true
+  },
+  {
+   "id": "stylohyoid",
+   "name": "Stylohyoid",
+   "group": "muscle",
+   "hex": "#002878",
+   "trial": false
+  },
+  {
+   "id": "longissimus_capitis",
+   "name": "Longissimus capitis",
+   "group": "muscle",
+   "hex": "#f0a078",
+   "trial": false
+  },
+  {
+   "id": "splenius_cervicis",
+   "name": "Splenius cervicis",
+   "group": "muscle",
+   "hex": "#5050c8",
+   "trial": false
+  },
+  {
+   "id": "deep_neck_extensors",
+   "name": "Semispinalis & multifidus cervicis",
+   "group": "muscle",
+   "hex": "#78a028",
+   "trial": false
+  },
+  {
+   "id": "prevertebral",
+   "name": "Longus capitis & longus colli",
+   "group": "muscle",
+   "hex": "#00a028",
+   "trial": false
+  },
+  {
+   "id": "pharyngeal_constrictors",
+   "name": "Pharyngeal constrictors",
+   "group": "muscle",
+   "hex": "#f0c878",
+   "trial": false
+  },
+  {
+   "id": "cervical_vertebrae",
+   "name": "Cervical vertebrae (C1–C6)",
+   "group": "bone",
+   "hex": "#a00050",
+   "trial": false
+  },
+  {
+   "id": "thyroid_cartilage",
+   "name": "Thyroid cartilage",
+   "group": "cartilage",
+   "hex": "#78c8a0",
+   "trial": false
+  },
+  {
+   "id": "cricoid_cartilage",
+   "name": "Cricoid cartilage",
+   "group": "cartilage",
+   "hex": "#a078f0",
+   "trial": false
+  },
+  {
+   "id": "hyoid",
+   "name": "Hyoid bone",
+   "group": "bone",
+   "hex": "#50c828",
+   "trial": false
+  },
+  {
+   "id": "alar_cartilage",
+   "name": "Major alar cartilage",
+   "group": "cartilage",
+   "hex": "#a0a000",
+   "trial": false
+  },
+  {
+   "id": "lateral_nasal_cartilage",
+   "name": "Lateral nasal cartilage",
+   "group": "cartilage",
+   "hex": "#50c878",
+   "trial": false
+  },
+  {
+   "id": "septal_cartilage",
+   "name": "Septal cartilage",
+   "group": "cartilage",
+   "hex": "#a0c8f0",
+   "trial": false
+  },
+  {
+   "id": "eyeball",
+   "name": "Eyeball",
+   "group": "other",
+   "hex": "#a0a0f0",
+   "trial": false
+  },
+  {
+   "id": "frontal_bone",
+   "name": "Frontal bone",
+   "group": "bone",
+   "hex": "#782800",
+   "trial": false
+  },
+  {
+   "id": "parietal_bone",
+   "name": "Parietal bone",
+   "group": "bone",
+   "hex": "#c8f0a0",
+   "trial": false
+  },
+  {
+   "id": "occipital_bone",
+   "name": "Occipital bone",
+   "group": "bone",
+   "hex": "#a07850",
+   "trial": false
+  },
+  {
+   "id": "temporal_bone",
+   "name": "Temporal bone",
+   "group": "bone",
+   "hex": "#f078a0",
+   "trial": false
+  },
+  {
+   "id": "sphenoid_bone",
+   "name": "Sphenoid bone",
+   "group": "bone",
+   "hex": "#f00078",
+   "trial": false
+  },
+  {
+   "id": "zygomatic_bone",
+   "name": "Zygomatic bone",
+   "group": "bone",
+   "hex": "#00f0f0",
+   "trial": false
+  },
+  {
+   "id": "maxilla",
+   "name": "Maxilla",
+   "group": "bone",
+   "hex": "#7800c8",
+   "trial": true
+  },
+  {
+   "id": "nasal_bone",
+   "name": "Nasal bone",
+   "group": "bone",
+   "hex": "#c85000",
+   "trial": false
+  },
+  {
+   "id": "lacrimal_bone",
+   "name": "Lacrimal bone",
+   "group": "bone",
+   "hex": "#a0c828",
+   "trial": false
+  },
+  {
+   "id": "mandible",
+   "name": "Mandible",
+   "group": "bone",
+   "hex": "#c85050",
+   "trial": true
+  },
+  {
+   "id": "upper_teeth",
+   "name": "Upper teeth",
+   "group": "tooth",
+   "hex": "#782850",
+   "trial": true
+  },
+  {
+   "id": "lower_teeth",
+   "name": "Lower teeth",
+   "group": "tooth",
+   "hex": "#f000c8",
+   "trial": true
+  },
+  {
+   "id": "neck_cut",
+   "name": "Neck cut surface",
+   "group": "other",
+   "hex": "#808080",
+   "trial": false
+  }
+ ],
+ "qa": {
+  "reference": {
+   "off_key_pct": 0.0,
+   "unpainted": 0,
+   "padded_pct": 100.0,
+   "speckles": 7,
+   "seam_error_pct": null,
+   "symmetry_pct": 99.98487973835987
+  },
+  "rough": {
+   "off_key_pct": 8.978456858941724,
+   "unpainted": 827,
+   "padded_pct": 77.30782927601872,
+   "speckles": 0,
+   "seam_error_pct": 2.2956309940630235,
+   "symmetry_pct": 99.48876969365013,
+   "match_pct": 90.10254649299095,
+   "match_region_pct": 82.81206145435465
+  }
+ },
+ "painted": false
+}

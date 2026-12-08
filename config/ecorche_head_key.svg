@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="856" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="10" y="24" font-size="16" font-weight="bold">Colour key – Écorché head (muscles + exposed bone)</text>
+<rect x="10" y="40" width="44" height="20" fill="#0000f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="55">#0000f0  Frontalis</text>
+<rect x="10" y="66" width="44" height="20" fill="#00f000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="81">#00f000  Occipitalis</text>
+<rect x="10" y="92" width="44" height="20" fill="#f00000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="107">#f00000  Epicranial aponeurosis (galea)</text>
+<rect x="10" y="118" width="44" height="20" fill="#f000a0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="133">#f000a0  Procerus</text>
+<rect x="10" y="144" width="44" height="20" fill="#f0c828" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="159">#f0c828  Corrugator supercilii</text>
+<rect x="10" y="170" width="44" height="20" fill="#0078f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="185">#0078f0  Orbicularis oculi – orbital part</text>
+<rect x="10" y="196" width="44" height="20" fill="#00f0c8" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="211">#00f0c8  Orbicularis oculi – palpebral part</text>
+<rect x="10" y="222" width="44" height="20" fill="#287800" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="237">#287800  Nasalis</text>
+<rect x="10" y="248" width="44" height="20" fill="#780028" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="263">#780028  Depressor septi nasi</text>
+<rect x="10" y="274" width="44" height="20" fill="#785000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="289">#785000  Levator labii superioris alaeque nasi</text>
+<rect x="10" y="300" width="44" height="20" fill="#500078" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="315">#500078  Levator labii superioris</text>
+<rect x="10" y="326" width="44" height="20" fill="#f0a0f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="341">#f0a0f0  Zygomaticus minor</text>
+<rect x="10" y="352" width="44" height="20" fill="#00c8f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="367">#00c8f0  Zygomaticus major</text>
+<rect x="10" y="378" width="44" height="20" fill="#a0f078" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="393">#a0f078  Levator anguli oris</text>
+<rect x="10" y="404" width="44" height="20" fill="#c828f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="419">#c828f0  Risorius</text>
+<rect x="10" y="430" width="44" height="20" fill="#f07850" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="445">#f07850  Buccinator</text>
+<rect x="10" y="456" width="44" height="20" fill="#f0c8a0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="471">#f0c8a0  Orbicularis oris</text>
+<rect x="10" y="482" width="44" height="20" fill="#c8f000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="497">#c8f000  Depressor anguli oris</text>
+<rect x="10" y="508" width="44" height="20" fill="#f00050" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="523">#f00050  Depressor labii inferioris</text>
+<rect x="10" y="534" width="44" height="20" fill="#005078" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="549">#005078  Mentalis</text>
+<rect x="10" y="560" width="44" height="20" fill="#287850" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="575">#287850  Masseter</text>
+<rect x="10" y="586" width="44" height="20" fill="#5050f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="601">#5050f0  Temporalis</text>
+<rect x="10" y="612" width="44" height="20" fill="#c87878" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="627">#c87878  Sternocleidomastoid</text>
+<rect x="10" y="638" width="44" height="20" fill="#a02878" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="653">#a02878  Trapezius</text>
+<rect x="10" y="664" width="44" height="20" fill="#a0a050" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="679">#a0a050  Splenius capitis</text>
+<rect x="10" y="690" width="44" height="20" fill="#a00000" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="705">#a00000  Levator scapulae</text>
+<rect x="10" y="716" width="44" height="20" fill="#28a0f0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="731">#28a0f0  Scalenus anterior</text>
+<rect x="10" y="742" width="44" height="20" fill="#c87800" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="757">#c87800  Scalenus medius</text>
+<rect x="10" y="768" width="44" height="20" fill="#7850a0" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="783">#7850a0  Scalenus posterior</text>
+<rect x="10" y="794" width="44" height="20" fill="#00f078" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="809">#00f078  Omohyoid</text>
+<rect x="10" y="820" width="44" height="20" fill="#c850c8" stroke="#333" stroke-width="0.5"/>
+<text x="62" y="835">#c850c8  Sternohyoid</text>
+<rect x="370" y="40" width="44" height="20" fill="#a0f0f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="55">#a0f0f0  Sternothyroid</text>
+<rect x="370" y="66" width="44" height="20" fill="#f0f078" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="81">#f0f078  Thyrohyoid</text>
+<rect x="370" y="92" width="44" height="20" fill="#0000a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="107">#0000a0  Digastric</text>
+<rect x="370" y="118" width="44" height="20" fill="#00a0a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="133">#00a0a0  Mylohyoid</text>
+<rect x="370" y="144" width="44" height="20" fill="#002878" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="159">#002878  Stylohyoid</text>
+<rect x="370" y="170" width="44" height="20" fill="#f0a078" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="185">#f0a078  Longissimus capitis</text>
+<rect x="370" y="196" width="44" height="20" fill="#5050c8" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="211">#5050c8  Splenius cervicis</text>
+<rect x="370" y="222" width="44" height="20" fill="#78a028" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="237">#78a028  Semispinalis &amp; multifidus cervicis</text>
+<rect x="370" y="248" width="44" height="20" fill="#00a028" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="263">#00a028  Longus capitis &amp; longus colli</text>
+<rect x="370" y="274" width="44" height="20" fill="#f0c878" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="289">#f0c878  Pharyngeal constrictors</text>
+<rect x="370" y="300" width="44" height="20" fill="#a00050" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="315">#a00050  Cervical vertebrae (C1–C6)</text>
+<rect x="370" y="326" width="44" height="20" fill="#78c8a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="341">#78c8a0  Thyroid cartilage</text>
+<rect x="370" y="352" width="44" height="20" fill="#a078f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="367">#a078f0  Cricoid cartilage</text>
+<rect x="370" y="378" width="44" height="20" fill="#50c828" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="393">#50c828  Hyoid bone</text>
+<rect x="370" y="404" width="44" height="20" fill="#a0a000" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="419">#a0a000  Major alar cartilage</text>
+<rect x="370" y="430" width="44" height="20" fill="#50c878" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="445">#50c878  Lateral nasal cartilage</text>
+<rect x="370" y="456" width="44" height="20" fill="#a0c8f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="471">#a0c8f0  Septal cartilage</text>
+<rect x="370" y="482" width="44" height="20" fill="#a0a0f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="497">#a0a0f0  Eyeball</text>
+<rect x="370" y="508" width="44" height="20" fill="#782800" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="523">#782800  Frontal bone</text>
+<rect x="370" y="534" width="44" height="20" fill="#c8f0a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="549">#c8f0a0  Parietal bone</text>
+<rect x="370" y="560" width="44" height="20" fill="#a07850" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="575">#a07850  Occipital bone</text>
+<rect x="370" y="586" width="44" height="20" fill="#f078a0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="601">#f078a0  Temporal bone</text>
+<rect x="370" y="612" width="44" height="20" fill="#f00078" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="627">#f00078  Sphenoid bone</text>
+<rect x="370" y="638" width="44" height="20" fill="#00f0f0" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="653">#00f0f0  Zygomatic bone</text>
+<rect x="370" y="664" width="44" height="20" fill="#7800c8" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="679">#7800c8  Maxilla</text>
+<rect x="370" y="690" width="44" height="20" fill="#c85000" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="705">#c85000  Nasal bone</text>
+<rect x="370" y="716" width="44" height="20" fill="#a0c828" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="731">#a0c828  Lacrimal bone</text>
+<rect x="370" y="742" width="44" height="20" fill="#c85050" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="757">#c85050  Mandible</text>
+<rect x="370" y="768" width="44" height="20" fill="#782850" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="783">#782850  Upper teeth</text>
+<rect x="370" y="794" width="44" height="20" fill="#f000c8" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="809">#f000c8  Lower teeth</text>
+<rect x="370" y="820" width="44" height="20" fill="#808080" stroke="#333" stroke-width="0.5"/>
+<text x="422" y="835">#808080  Neck cut surface</text>
+</svg>

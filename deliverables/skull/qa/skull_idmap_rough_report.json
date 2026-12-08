@@ -1,0 +1,189 @@
+{
+ "model": "skull",
+ "map": "deliverables/skull/skull_idmap_rough.png",
+ "resolution": 2048,
+ "palette": {
+  "off_key_texels": 100152,
+  "off_key_pct": 3.7318446495582798,
+  "off_key_in_padding": 62768,
+  "top_off_key_colours": [
+   [
+    "#001ed2",
+    1057
+   ],
+   [
+    "#005a96",
+    1051
+   ],
+   [
+    "#00965a",
+    1044
+   ],
+   [
+    "#00d21e",
+    1038
+   ],
+   [
+    "#1e00d2",
+    858
+   ],
+   [
+    "#5a0096",
+    858
+   ],
+   [
+    "#96005a",
+    849
+   ],
+   [
+    "#d2001e",
+    845
+   ]
+  ]
+ },
+ "coverage": {
+  "unpainted_texels": 285,
+  "unpainted_pct": 0.010619615435778714
+ },
+ "padding": {
+  "band_px": 4,
+  "padded_pct": 82.99162954777509
+ },
+ "speckles": {
+  "isolated_texels": 0
+ },
+ "seams": {
+  "samples": 27674,
+  "disagree": 381,
+  "seam_errors": 321,
+  "seam_error_pct": 1.1599335115993352,
+  "note": "seam_errors excludes borders that the reference also places on the seam",
+  "worst_pairs": [
+   [
+    [
+     "sphenoid_bone",
+     "temporal_bone"
+    ],
+    47
+   ],
+   [
+    [
+     "inferior_concha",
+     "palatine_bone"
+    ],
+    41
+   ],
+   [
+    [
+     "lower_teeth",
+     "upper_teeth"
+    ],
+    27
+   ],
+   [
+    [
+     "frontal_bone",
+     "sphenoid_bone"
+    ],
+    26
+   ],
+   [
+    [
+     "occipital_bone",
+     "parietal_bone"
+    ],
+    25
+   ],
+   [
+    [
+     "lacrimal_bone",
+     "maxilla"
+    ],
+    23
+   ]
+  ]
+ },
+ "symmetry": {
+  "agreement_pct": 99.51407666825523,
+  "strict_agreement_pct": 99.51407666825523,
+  "note": "agreement_pct allows 1 texel of tolerance (sub-texel sampling); strict compares single texels",
+  "exact_mirror_pairs_pct": 99.98419522063472,
+  "least_symmetric": [
+   [
+    "sphenoid_bone",
+    33.9
+   ],
+   [
+    "inferior_concha",
+    11.7
+   ],
+   [
+    "palatine_bone",
+    8.5
+   ],
+   [
+    "lacrimal_bone",
+    7.7
+   ],
+   [
+    "maxilla",
+    3.1
+   ],
+   [
+    "zygomatic_bone",
+    3.0
+   ],
+   [
+    "ethmoid_bone",
+    2.8
+   ],
+   [
+    "upper_teeth",
+    0.9
+   ]
+  ]
+ },
+ "uv_overlap": {
+  "overlapping_texels": 5
+ },
+ "reference": {
+  "reference": "/home/peony/projects/Fortune-Favors/deliverables/skull/skull_idmap_reference.png",
+  "texel_accuracy_pct": 95.61808583853788,
+  "mouth_chin_accuracy_pct": 92.8428456562171,
+  "mean_iou": 0.848875,
+  "lowest_iou": [
+   [
+    "sphenoid_bone",
+    0.252
+   ],
+   [
+    "lacrimal_bone",
+    0.795
+   ],
+   [
+    "lower_teeth",
+    0.802
+   ],
+   [
+    "ethmoid_bone",
+    0.825
+   ],
+   [
+    "palatine_bone",
+    0.829
+   ],
+   [
+    "upper_teeth",
+    0.832
+   ],
+   [
+    "inferior_concha",
+    0.853
+   ],
+   [
+    "nasal_bone",
+    0.87
+   ]
+  ]
+ }
+}
