@@ -843,6 +843,7 @@ function setHint() {
   hint.textContent = st.space === 'uv'
     ? (coarse ? 'Drag to pan · pinch to zoom · tap a colour to isolate it' : 'Drag to pan · scroll to zoom · click a colour to isolate it · double-click to fit')
     : (coarse ? 'Drag to turn · pinch to zoom · tap a structure to isolate it' : 'Drag to turn · scroll to zoom · click a structure to isolate it · Ctrl-click for several');
+  if (st.view === 'cmp') hideHint(); // the compare labels sit where the hint is
 }
 function hideHint() { hint.classList.add('gone'); }
 setTimeout(hideHint, 9000);

@@ -6,3 +6,6 @@ __pycache__/
 
 # Vercel CLI link folder
 .vercel/
+
+# local portfolio pack (zip for sharing)
+dist/
