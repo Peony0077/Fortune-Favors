@@ -347,6 +347,8 @@ const NOTES = {
   clay: 'The sculpted forms with ambient occlusion only, to judge where a border should fall.'
 };
 let meta = null;
+const framed = window.top !== window; // inside an embedding viewer, which may block file downloads
+if (framed) document.getElementById('dl').hidden = true;
 
 /* ---------- QA table and header facts (work without WebGL) ---------- */
 const fmt = (v, d = 2) => v == null ? '–' : Number(v).toFixed(d);
@@ -881,6 +883,7 @@ $('#copy').addEventListener('click', async () => {
   const csv = 'id,name,group,hex,trial_area\n' + meta.key.map(k => [k.id, q(k.name), k.group, k.hex, k.trial ? 'yes' : 'no'].join(',')).join('\n') + '\n';
   try { await navigator.clipboard.writeText(csv); toast('Copied'); }
   catch (e) {
+    if (framed) { toast('Copy is blocked in this viewer'); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
     a.download = st.model + '_key.csv'; document.body.append(a); a.click(); a.remove(); toast('Saved as CSV');
   }
